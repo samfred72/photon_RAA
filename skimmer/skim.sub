@@ -1,0 +1,14 @@
+# condor_submit skim.sub JOBS=joblists/jobs_<lane>.txt
+# Each line of $(JOBS): lane group tag listfile outfile
+CODEDIR      = /sphenix/user/samfred/projects/photon_raa/skimmer
+LOGDIR       = /sphenix/tg/tg01/jets/samfred/photon_raa/logs
+universe     = vanilla
+executable   = $(CODEDIR)/run_skim.sh
+arguments    = $(CODEDIR) $(lane) $(group) $(tag) $(listfile) $(outfile)
+output       = $(LOGDIR)/$(lane)/$(tag).out
+error        = $(LOGDIR)/$(lane)/$(tag).err
+log          = /tmp/samfred_photonraa_$(Cluster).log
+request_memory = 1500MB
+getenv       = False
+priority     = 10
+queue lane, group, tag, listfile, outfile from $(JOBS)

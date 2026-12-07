@@ -1,0 +1,15 @@
+# condor_submit trigeff.sub      (from photon_raa/trigger_efficiency, after ./make_jobs.sh)
+# One job per Au+Au data run; each line of jobs_auau_data_remaining.txt: run listfile outfile
+# SDCC: the condor log must be in /tmp.
+CODEDIR      = /sphenix/user/samfred/projects/photon_raa/trigger_efficiency
+universe     = vanilla
+executable   = $(CODEDIR)/run_trigeff.sh
+arguments    = $(CODEDIR) $(run) $(listfile) $(outfile)
+initialdir   = $(CODEDIR)/logs
+output       = $(CODEDIR)/logs/$(run).out
+error        = $(CODEDIR)/logs/$(run).err
+log          = /tmp/samfred_trigeff_$(Cluster).log
+request_memory = 2000MB
+getenv       = False
+priority     = 10
+queue run, listfile, outfile from $(CODEDIR)/jobs_auau_data_remaining.txt

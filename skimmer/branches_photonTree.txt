@@ -1,0 +1,123 @@
+# Branch selection for photonTree (the photon-RAA skim of RJEventTreeV1, collaborator_v3).
+#
+# One pattern per line, ROOT wildcard syntax (* and ?).
+#   +pattern   keep matching branches        (a bare pattern means +)
+#   -pattern   drop matching branches; later lines override earlier ones
+# The n_<name> counter branch of every kept array is added automatically,
+# so do not list counters here.
+#
+# Events are kept whole (no per-photon filtering), so the cross-collection
+# indices stay valid: pho_assoc_truthpho -> truthpho, plink_reco/plink_truth,
+# isow/uev2iso (per photon x radius 0.3, 0.4), phosubiso_parent -> phosub.
+
+# ---------------- event identity and status ----------------
+evt_run
+evt_seq
+evt_phys_seq
+evt_phys_seq_valid
+evt_src_file_ordinal
+evt_src_entry
+evt_record
+evt_reject_reason
+evt_terminal_status
+evt_n_candidates
+evt_embedded_mb_decision
+gl1_bco
+
+# ---------------- centrality, minimum bias, vertex ----------------
+cent_value
+cent_native_bin
+cent_native_centile
+cent_native_valid
+cent_mb_decision
+cent_mb_bunch_class
+cent_mb_t0_corrected
+cent_inputs_valid
+cent_mbd_z
+cent_mbd_z_valid
+cent_selected_charge
+vtx_z
+vtx_valid
+mbd_charge_sum
+mbd_charge_sum_state
+mbd_npmt_north
+mbd_npmt_south
+mbd_t0
+mbd_time_north
+mbd_time_south
+
+# ---------------- trigger ----------------
+trig_scaled
+trig_live
+trig_decision_state
+trig_decision_available
+
+# ---------------- event weights (simulation) ----------------
+w_*
+ppg12_*
+truth_denominator_complete
+
+# ---------------- event activity and underlying event ----------------
+calo_emcal
+calo_ihcal
+calo_ohcal
+calo_total
+calo_max_cluster_e
+ue_v2
+ue_psi2
+ue_flow_mode
+ue_flow_failure_state
+ue_contract_state
+uevar_*
+
+# ---------------- reconstructed photons ----------------
+pho_*
+# provenance bookkeeping of the NPB feature capture, not physics
+-pho_npb_*_evidence_index
+-pho_npb_*_origin_index
+-pho_npb_*_reason_index
+-pho_npb_*_state
+-pho_npb_scoring_*
+-pho_npbcap_*
+-pho_aunpbcap_*
+-pho_aug_donor_evidence
+# the 25 NPB input features (pho_npb_score / pho_npb_pass are kept) and the BDT input
+# vector (a copy of the pho_* shower shapes): re-enable if you need to re-evaluate the models
+-pho_npb_cluster_*
+-pho_npb_e??_over_e??
+-pho_npb_vertexz
+-pho_prodbdt_inputs
+recopho_*
+
+# isolation: per photon x radius (0.3, 0.4) witnesses and the flow-modulated UE variation
+isow_*
+uev2iso_*
+
+# UE-cluster-subtracted photon variation (UE systematics) and its isolation
+phosub_*
+phosubiso_*
+phosubv2iso_*
+phosubshapes_*
+# optional, ~25% of the photonTree size together: the phosub shower-view and NPB input
+# vectors, and the alternative shower-shape views (H70/H0/G70/G0/O70/O0/R70) of every photon
+# +phosubshower_*
+# +phosubnpb_*
+# +phosubaunpb_*
+# +shv_*
+
+# ---------------- truth photons and reco-truth links (simulation) ----------------
+truthpho_*
+plink_*
+truthmiss_*
+truthcen_*
+truthvtx_*
+truth_vtx_z
+truth_mbvtx_z
+embdiag_*
+
+# ---------------- dropped (not needed for photon RAA) ----------------
+# jets (jet0*, jetunsub*, uev2jet*, uesupportjet*, truthjet*, jcon_*, jlink_*, pair_*),
+# isolation-cone constituents (isoc_*), cluster cells (cell_*), MBD per-PMT arrays
+# (mbd_pmt_*, cent_pmt_*), per-tower UE (ue_emcal/ihcal/ohcal), GL1 scaler arrays
+# (gl1_raw/live/scaled: summarised per file in the scalers tree), shower views (shv_*), production
+# diagnostics (pdiag_*, snap_*). They are not listed above, so they are dropped.

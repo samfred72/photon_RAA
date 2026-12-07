@@ -1,0 +1,19 @@
+# AuAu runs excluded from the nominal analysis (RELEASE_MANIFEST.json nominal_analysis_exclusions)
+# mbd_problem_runs (decision of November 3)
+69145
+69146
+69148
+69149
+69150
+69151
+69152
+69153
+69197
+69198
+69201
+69202
+69203
+# prior_nominal_veto_runs (decision of September 8; not published in v3)
+68531
+68532
+68533

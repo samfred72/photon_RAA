@@ -1,0 +1,16 @@
+# One make_spectra.C job (per-GeV data spectra and ratios to region A for one species); used by histmaker.dag (VARS species, tag).
+# It runs after that species data histmaker node (PARENT <species>_data CHILD spectra_<species>).
+# SDCC rules: the condor log must be in /tmp; the working directory must be on shared disk.
+MACRODIR     = /sphenix/user/samfred/projects/photon_raa/macros
+DAGDIR       = /sphenix/user/samfred/projects/photon_raa/DAG
+universe     = vanilla
+executable   = $(DAGDIR)/run_make_spectra.sh
+arguments    = $(MACRODIR) $(species)
+initialdir   = $(DAGDIR)/logs
+output       = $(DAGDIR)/logs/$(tag).out
+error        = $(DAGDIR)/logs/$(tag).err
+log          = /tmp/samfred/photon_raa_histmaker/nodes.log
+request_memory = 500MB
+getenv       = False
+priority     = 10
+queue

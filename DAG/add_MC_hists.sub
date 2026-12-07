@@ -1,0 +1,16 @@
+# One add_MC_hists.C job (combine a p+p simulation lane's per-sample histograms by weight); used by histmaker.dag
+# (VARS lane, tag). It runs after every histmaker node of that lane (PARENT ... CHILD in the DAG).
+# SDCC rules: the condor log must be in /tmp; the working directory must be on shared disk.
+MACRODIR     = /sphenix/user/samfred/projects/photon_raa/macros
+DAGDIR       = /sphenix/user/samfred/projects/photon_raa/DAG
+universe     = vanilla
+executable   = $(DAGDIR)/run_add_MC_hists.sh
+arguments    = $(MACRODIR) $(lane)
+initialdir   = $(DAGDIR)/logs
+output       = $(DAGDIR)/logs/$(tag).out
+error        = $(DAGDIR)/logs/$(tag).err
+log          = /tmp/samfred/photon_raa_histmaker/nodes.log
+request_memory = 1000MB
+getenv       = False
+priority     = 10
+queue

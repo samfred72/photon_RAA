@@ -1,0 +1,69 @@
+#!/bin/bash
+# Build DAG/histmaker.dag:
+#   - one histmaker.C job per merged skim in keep/hadded (per-lane and per-sample files);
+#   - for each p+p simulation lane, one add_MC_hists.C job that runs after all of that lane's per-sample
+#     histmaker jobs and writes hists/<lane>_weighted_hists.root (embedded Au+Au has no weights: no such job);
+#   - one puritymaker.C job per species (hists/purity_<species>.root) after its data histmaker job and its MC
+#     leakage input: pp after pp_data and add_pp_photon_sim, auau after auau_data and auau_photon_embedded;
+#   - one make_spectra.C job per species (hists/spectra_<species>.root) after its data histmaker job;
+#   - one make_norm.C job per species (hists/norm_<species>.root: Au+Au N_evt per centrality class, p+p luminosity),
+#     with no parent (it reads the per-run skims directly).
+# Usage (on an SDCC user node):
+#   ./make_histmaker_dag.sh
+#   ./submit_histmaker_dag.sh     (submits from /tmp: SDCC requires condor logs in /tmp)
+# Histograms go to photon_raa/hists; job logs and DAGMan's log to DAG/ (nothing but trees on tg).
+set -e
+DAGDIR=/sphenix/user/samfred/projects/photon_raa/DAG
+HADDED=/sphenix/tg/tg01/jets/samfred/photon_raa/keep/hadded
+MC_LANES="pp_photon_sim pp_photon_di pp_inclusive_sim pp_inclusive_di"
+mkdir -p $DAGDIR/logs
+dag=$DAGDIR/histmaker.dag
+echo "CONFIG $DAGDIR/dagman.config" > $dag
+n=0
+for f in $(find $HADDED -name "*.root" ! -name "*hists.root" | sort); do
+  rel=${f#$HADDED/}; tag=${rel%.root}; tag=${tag//\//__}   # pp_photon_sim/run28_photonjet10 -> pp_photon_sim__run28_photonjet10
+  echo "JOB $tag $DAGDIR/histmaker.sub" >> $dag
+  echo "VARS $tag infile=\"$f\" tag=\"$tag\"" >> $dag
+  echo "RETRY $tag 2" >> $dag
+  n=$((n + 1))
+done
+names=$(find $HADDED -name "*.root" ! -name "*hists.root" -exec basename {} \; | sort | uniq -d)
+if [ -n "$names" ]; then echo "ERROR: these file names occur twice and would overwrite each other in hists/: $names"; exit 1; fi
+na=0
+for l in $MC_LANES; do
+  parents=$(find $HADDED/$l -maxdepth 1 -name "*.root" 2>/dev/null | sort | while read f; do b=$(basename $f .root); echo -n "${l}__$b "; done)
+  if [ -z "$parents" ]; then echo "WARNING: no per-sample files for $l; no add_MC_hists job"; continue; fi
+  echo "JOB add_$l $DAGDIR/add_MC_hists.sub" >> $dag
+  echo "VARS add_$l lane=\"$l\" tag=\"add_$l\"" >> $dag
+  echo "RETRY add_$l 1" >> $dag
+  echo "PARENT $parents CHILD add_$l" >> $dag
+  na=$((na + 1))
+done
+np=0
+for sp in pp auau; do
+  if [ $sp = pp ]; then parents="pp_data add_pp_photon_sim"; else parents="auau_data auau_photon_embedded"; fi
+  missing=""
+  for par in $parents; do grep -q "^JOB $par " $dag || missing="$missing $par"; done
+  if [ -n "$missing" ]; then echo "WARNING: no DAG node(s)$missing; no puritymaker job for $sp"; continue; fi
+  echo "JOB purity_$sp $DAGDIR/puritymaker.sub" >> $dag
+  echo "VARS purity_$sp species=\"$sp\" tag=\"purity_$sp\"" >> $dag
+  echo "RETRY purity_$sp 1" >> $dag
+  echo "PARENT $parents CHILD purity_$sp" >> $dag
+  np=$((np + 1))
+done
+ns=0
+for sp in pp auau; do
+  if ! grep -q "^JOB ${sp}_data " $dag; then echo "WARNING: no DAG node ${sp}_data; no make_spectra job for $sp"; continue; fi
+  echo "JOB spectra_$sp $DAGDIR/make_spectra.sub" >> $dag
+  echo "VARS spectra_$sp species=\"$sp\" tag=\"spectra_$sp\"" >> $dag
+  echo "RETRY spectra_$sp 1" >> $dag
+  echo "PARENT ${sp}_data CHILD spectra_$sp" >> $dag
+  ns=$((ns + 1))
+done
+for sp in pp auau; do
+  echo "JOB norm_$sp $DAGDIR/make_norm.sub" >> $dag
+  echo "VARS norm_$sp species=\"$sp\" tag=\"norm_$sp\"" >> $dag
+  echo "RETRY norm_$sp 1" >> $dag
+done
+echo "wrote $dag with $n histmaker jobs, $na add_MC_hists jobs, $np puritymaker jobs, $ns make_spectra jobs and 2 make_norm jobs"
+echo "submit with: $DAGDIR/submit_histmaker_dag.sh"

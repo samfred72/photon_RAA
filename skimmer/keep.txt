@@ -1,0 +1,24 @@
+Global values:
+  RunNumber: the runnumber for the run (do not include if MC)
+  ScaledTriggerVector: the scaled trigger bits. Save as an array of booleans (not in MC)
+  LiveTriggerVector: the live trigger bits. Save as an array of bools (not in MC)
+MBD values:
+  mbd_vz: the z-vertex
+  mbd_t0: the t0 of the collision
+  mbd_centrality: the centrality value of the event
+EMCal values per-cluster (save each photon value as a vector):
+  cluster_pt: the pT of the cluster
+  cluster_eta: the eta of the cluster
+  cluster_phi: the phi of the cluster
+  cluster_e: the energy of the cluster
+  cluster_bdt: the bdt score of the cluster
+  cluster_npb: the non-physics-background (NPB) BDT score of the cluster (high = real collision cluster; PPG12 keeps > 0.5)
+  cluster_iso: the isolation energy of the cluster
+
+Truth values (only for MC):
+  truth_photon_pt: the pT of the truth photon
+  truth_photon_eta: the eta of the truth photon
+  truth_photon_phi: the phi of the truth photon
+  truth_photon_e: the energy of the truth photon
+  truth_photon_iso: the isolation energy of the truth photon
+  

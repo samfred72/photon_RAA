@@ -1,0 +1,15 @@
+# condor_submit skim_keep.sub JOBS=<W>/joblists/jobs_<lane>.txt
+# Each line of $(JOBS): lane group tag listfile outfile (from make_joblists --workdir skimmer/keep_work)
+# Create the log folders first: mkdir -p $(LOGDIR)/<lane>
+CODEDIR      = /sphenix/user/samfred/projects/photon_raa/skimmer
+LOGDIR       = /sphenix/user/samfred/projects/photon_raa/skimmer/keep_work/logs
+universe     = vanilla
+executable   = $(CODEDIR)/run_skim_keep.sh
+arguments    = $(CODEDIR) $(lane) $(group) $(tag) $(listfile) $(outfile)
+output       = $(LOGDIR)/$(lane)/$(tag).out
+error        = $(LOGDIR)/$(lane)/$(tag).err
+log          = /tmp/samfred_photonraa_keep_$(Cluster).log
+request_memory = 1500MB
+getenv       = False
+priority     = 10
+queue lane, group, tag, listfile, outfile from $(JOBS)
