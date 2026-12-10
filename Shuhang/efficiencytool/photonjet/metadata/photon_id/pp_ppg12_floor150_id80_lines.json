@@ -1,0 +1,17 @@
+{
+ "note": "Curves of config_pj_pp_ppg12_v4_floor150_id80_rbkg (user 2026-11-24: 'For tight let's try using a 80% efficiency curve', read on the efficiency figure: 'based on the efficiency plot it seems like the photon id eff is not flat?'): nominal tight curve 0.861838 + 0.0097246 E_T - 0.00039441 E_T^2 = parabola for which the photon ID efficiency of the chain (eff_id: common cuts, tight shower-shape windows and score cut, of the reconstructed isolated truth photons, truth E_T bins) is 0.80 in 12-32 GeV, least squares on the nine truth bins of the efficiency predicted from the signal simulation (claude_tmp/ppg12_syst/v4/idflat80/curve/curve2.py: share of the signal skim times the chain-to-skim factor of each truth bin), chain result 0.79-0.81 in 12-32 GeV, non-tight band 0.1 wide 0.02 below it. Tight-ID systematic: the same construction at a photon ID efficiency of 0.75 (claude_tmp/ppg12_syst/v4/idflat80/curve/curve75.py, predicted 0.74-0.76 in 12-32 GeV), the non-tight band left at its nominal place, as for the curves before it (pp_ppg12_floor150_t80q_lines.json, user 2026-11-12: 'let's use 80->75 % as the tight systematic variation', 'we should keep the non-tight band when moving the tight otherwise we double count'). The parabola at 0.85 (0.753504 + 0.019225 E_T - 0.00066654 E_T^2) lies below the non-tight upper edge and is not a variation with the band fixed.",
+ "syst_type": "photon_id_tight",
+ "mode": "max",
+ "variants": [
+  {
+   "name": "tight_id80_75_ntfix",
+   "role": "max",
+   "label": "photon ID efficiency 0.80 -> 0.75 curve, non-tight band fixed",
+   "tight": [
+    0.896365,
+    0.0069128,
+    -0.00030248
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "note": "Tight-ID systematic lines for config_pj_pp_ppg12_v3_floor150rt_eff80 (user 2026-11-09: 'since the nominal is 80% eff we can use var with 85% eff and 75% eff'): the lines through the 75 % / 85 % photon-efficiency points of the 10-12 and 32-36 GeV bins (signal simulation, tight shower-shape windows), built like the 80 % line (claude_tmp/rbkg_scan/rt/eff7585_line_rt.py). The non-tight upper edge moves with each line by the _floor150rt gap, as for the 80 % line, because the 85 % line alone would cross the nominal band above 22 GeV. Both enter as one source, maximum deviation.",
+ "syst_type": "photon_id_tight",
+ "mode": "max",
+ "variants": [
+  {
+   "name": "tight_eff75",
+   "role": "max",
+   "label": "75 % photon-efficiency line",
+   "tight": [
+    0.944543,
+    -0.0083936
+   ],
+   "nontight_max": [
+    0.824301,
+    -0.0056123
+   ]
+  },
+  {
+   "name": "tight_eff85",
+   "role": "max",
+   "label": "85 % photon-efficiency line",
+   "tight": [
+    0.872332,
+    -0.0096427
+   ],
+   "nontight_max": [
+    0.75209,
+    -0.0068614
+   ]
+  }
+ ]
+}

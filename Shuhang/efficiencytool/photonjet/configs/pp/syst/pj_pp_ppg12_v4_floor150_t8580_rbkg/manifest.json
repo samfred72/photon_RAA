@@ -1,0 +1,291 @@
+{
+ "nominal": "pj_pp_ppg12_v4_floor150_t8580_rbkg",
+ "source_config": "configs/pp/config_pj_pp_ppg12_v4_floor150_t8580_rbkg.yaml",
+ "nominal_config": "configs/pp/config_pj_pp_ppg12_v4_floor150_t8580_rbkg.yaml",
+ "modes": {
+  "photon_id_tight": "max"
+ },
+ "variants": [
+  {
+   "name": "mciso_no_shift",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_mciso_no_shift",
+   "kind": "sim",
+   "syst_type": "iso_resolution",
+   "syst_role": "one_sided",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/mciso_no_shift.yaml",
+   "changes": [
+    "analysis.mc_iso_shift 0.1 -> 0.0"
+   ]
+  },
+  {
+   "name": "iso_generator",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_iso_generator",
+   "kind": "derived",
+   "syst_type": "iso_generator",
+   "syst_role": "one_sided",
+   "config": null,
+   "changes": [
+    "the nominal result, plotting/build_iso_generator_variant.C"
+   ]
+  },
+  {
+   "name": "noniso04",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_noniso04",
+   "kind": "full",
+   "syst_type": "noniso",
+   "syst_role": "down",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/noniso04.yaml",
+   "changes": [
+    "analysis.reco_noniso_min_shift 0.8 -> 0.1"
+   ]
+  },
+  {
+   "name": "noniso10",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_noniso10",
+   "kind": "full",
+   "syst_type": "noniso",
+   "syst_role": "up",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/noniso10.yaml",
+   "changes": [
+    "analysis.reco_noniso_min_shift 0.8 -> 1.0"
+   ]
+  },
+  {
+   "name": "npb03",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_npb03",
+   "kind": "full",
+   "syst_type": "npb_cut",
+   "syst_role": "down",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/npb03.yaml",
+   "changes": [
+    "analysis.common.npb_score_cut 0.5 -> 0.3"
+   ]
+  },
+  {
+   "name": "npb07",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_npb07",
+   "kind": "full",
+   "syst_type": "npb_cut",
+   "syst_role": "up",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/npb07.yaml",
+   "changes": [
+    "analysis.common.npb_score_cut 0.5 -> 0.7"
+   ]
+  },
+  {
+   "name": "purity_pade",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_purity_pade",
+   "kind": "yield",
+   "syst_type": "purity_fit",
+   "syst_role": "one_sided",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/purity_pade.yaml",
+   "changes": [
+    "analysis.fit_option 2 -> 3"
+   ]
+  },
+  {
+   "name": "purity_fit_ci_up",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_purity_fit_ci_up",
+   "kind": "yield",
+   "syst_type": "purity_fit_ci",
+   "syst_role": "up",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/purity_fit_ci_up.yaml",
+   "changes": [
+    "analysis.fittingerror None -> 1"
+   ]
+  },
+  {
+   "name": "purity_fit_ci_down",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_purity_fit_ci_down",
+   "kind": "yield",
+   "syst_type": "purity_fit_ci",
+   "syst_role": "down",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/purity_fit_ci_down.yaml",
+   "changes": [
+    "analysis.fittingerror None -> -1"
+   ]
+  },
+  {
+   "name": "rbkg_correction",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_rbkg_correction",
+   "kind": "yield",
+   "syst_type": "mc_purity_correction",
+   "syst_role": "one_sided",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/rbkg_correction.yaml",
+   "changes": [
+    "analysis.rbkg_correction 1 -> 0"
+   ]
+  },
+  {
+   "name": "no_unfolding_reweighting",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_no_unfolding_reweighting",
+   "kind": "sim",
+   "syst_type": "reweight",
+   "syst_role": "one_sided",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/no_unfolding_reweighting.yaml",
+   "changes": [
+    "analysis.unfold.reweight 1 -> 0"
+   ]
+  },
+  {
+   "name": "ntdown_m10",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_ntdown_m10",
+   "kind": "full",
+   "syst_type": "photon_id_nontight",
+   "syst_role": "one_sided",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/ntdown_m10.yaml",
+   "changes": [
+    "analysis.non_tight.bdt_min_intercept 0.908128 -> 0.808128 (PPG12 shift -0.1)"
+   ]
+  },
+  {
+   "name": "energyscale148up",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_energyscale148up",
+   "kind": "sim",
+   "syst_type": null,
+   "syst_role": null,
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/energyscale148up.yaml",
+   "changes": [
+    "analysis.cluster_escale 1.0 -> 1.0148"
+   ]
+  },
+  {
+   "name": "energyscale148down",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_energyscale148down",
+   "kind": "sim",
+   "syst_type": null,
+   "syst_role": null,
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/energyscale148down.yaml",
+   "changes": [
+    "analysis.cluster_escale 1.0 -> 0.9852"
+   ]
+  },
+  {
+   "name": "energyscale1425up",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_energyscale1425up",
+   "kind": "sim",
+   "syst_type": "escale",
+   "syst_role": "down",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/energyscale1425up.yaml",
+   "changes": [
+    "analysis.cluster_escale 1.0 -> 1.01425"
+   ]
+  },
+  {
+   "name": "energyscale1425down",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_energyscale1425down",
+   "kind": "sim",
+   "syst_type": "escale",
+   "syst_role": "up",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/energyscale1425down.yaml",
+   "changes": [
+    "analysis.cluster_escale 1.0 -> 0.98575"
+   ]
+  },
+  {
+   "name": "escale_nl",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_escale_nl",
+   "kind": "sim",
+   "syst_type": "escale_nl",
+   "syst_role": "one_sided",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/escale_nl.yaml",
+   "changes": [
+    "analysis.cluster_escale_nl_slope 0.0 -> 0.0005",
+    "analysis.cluster_escale_nl_ref_ET 10.0 -> 10.0"
+   ]
+  },
+  {
+   "name": "eres_smear_none",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_eres_smear_none",
+   "kind": "sim",
+   "syst_type": "eres",
+   "syst_role": "max",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/eres_smear_none.yaml",
+   "changes": [
+    "analysis.cluster_eres_data_p0 0.15 -> 0.0",
+    "analysis.cluster_eres_data_p1 0.05 -> 0.0",
+    "analysis.cluster_eres_data_p2 0.05 -> 0.0"
+   ]
+  },
+  {
+   "name": "eres_smear_cE0p08",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_eres_smear_cE0p08",
+   "kind": "sim",
+   "syst_type": null,
+   "syst_role": null,
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/eres_smear_cE0p08.yaml",
+   "changes": [
+    "analysis.cluster_eres_data_p0 0.15 -> 0.13",
+    "analysis.cluster_eres_data_p1 0.05 -> 0.08",
+    "analysis.cluster_eres_data_p2 0.05 -> 0.08",
+    "analysis.cluster_eres_all_clusters None -> 1"
+   ]
+  },
+  {
+   "name": "unfold_iter3",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_unfold_iter3",
+   "kind": "yield",
+   "syst_type": "unfold_iter",
+   "syst_role": "max",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/unfold_iter3.yaml",
+   "changes": [
+    "analysis.unfold.resultit 2 -> 3"
+   ]
+  },
+  {
+   "name": "unfold_iter4",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_unfold_iter4",
+   "kind": "yield",
+   "syst_type": "unfold_iter",
+   "syst_role": "max",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/unfold_iter4.yaml",
+   "changes": [
+    "analysis.unfold.resultit 2 -> 4"
+   ]
+  },
+  {
+   "name": "di_frac_fit",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_di_frac_fit",
+   "kind": "sim",
+   "syst_type": "di_fraction",
+   "syst_role": "one_sided",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/di_frac_fit.yaml",
+   "changes": [
+    "photonjet.periods 0mrad single_fraction 0.776 -> 0.71",
+    "photonjet.periods 1p5mrad single_fraction 0.921 -> 1.0"
+   ]
+  },
+  {
+   "name": "eres_smear_cE0p08_escale0996",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_eres_smear_cE0p08_escale0996",
+   "kind": "sim",
+   "syst_type": "eres",
+   "syst_role": "max",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/eres_smear_cE0p08_escale0996.yaml",
+   "changes": [
+    "analysis.cluster_escale 1.0 -> 0.996",
+    "analysis.cluster_eres_data_p0 0.15 -> 0.13",
+    "analysis.cluster_eres_data_p1 0.05 -> 0.08",
+    "analysis.cluster_eres_data_p2 0.05 -> 0.08",
+    "analysis.cluster_eres_all_clusters None -> 1"
+   ]
+  },
+  {
+   "name": "tight_eff80_75_ntfix",
+   "var_type": "pj_pp_ppg12_v4_floor150_t8580_rbkg_tight_eff80_75_ntfix",
+   "kind": "full",
+   "syst_type": "photon_id_tight",
+   "syst_role": "max",
+   "config": "configs/pp/syst/pj_pp_ppg12_v4_floor150_t8580_rbkg/tight_eff80_75_ntfix.yaml",
+   "changes": [
+    "analysis.tight.bdt_min_intercept 1.028128 -> 1.023217",
+    "analysis.tight.bdt_min_slope -0.0072287 -> -0.006033"
+   ]
+  }
+ ],
+ "replaced": {
+  "energyscale148up": "energyscale1425up",
+  "energyscale148down": "energyscale1425down",
+  "eres_smear_cE0p08": "eres_smear_cE0p08_escale0996"
+ }
+}

@@ -1,0 +1,343 @@
+# config_pj_pp_ppg12_rbkgbin.yaml in the PPG19 note's E_T bins (config_pj_pp_ppg12_notebins.yaml): R_bkg bin by bin from
+# closure_pj_pp_ppg12_notebins.root, the p+p reference of config_pj_auau_xsec_z10_presel_mask_mb_photon12_mbdcalo_notephoton_cw_pfit_rbkgbin.yaml.
+# config_pj_pp_ppg12_rbkg.yaml with R_bkg bin by bin (user, 2026-10-20): xsec.rbkg_file names closure_pj_pp_ppg12.root,
+# whose h_rbkg_0 (PhotonClosure.C) gives R in every reco ET bin. The p+p reference of
+# config_pj_auau_xsec_z10_presel_mask_pfit_rbkgbin.yaml.
+# The p+p chain of config_pj_pp_ppg12.yaml with the inclusive simulation's background correlation in the ABCD
+# relation (xsec.rbkg): R = 0.760 +- 0.059, the constant fit over 16-32 GeV of h_rbkg_0 in closure_pj_pp_ppg12.root
+# (PhotonClosure.C). Its difference to the nominal is the p+p part of the preliminary R_bkg systematic of R_AA
+# (plotting/plot_auau_raa.C).
+# PPG12 nominal (config_bdt_nom.yaml) on the collaborator_v2 PhotonJetTrees: its analysis block as it is,
+# with the reconstructed isolation in the stored topo-cluster R = 0.4 cone (reco_cone_size). Truth isolation stays R = 0.3.
+# The output block also names PPG12's files, which WritePPG12Inputs.C writes for CalculatePhotonYield.C.
+output:
+  directory: /sphenix/user/shuhangli/ppg12/efficiencytool/results/photonjet
+  var_type: pj_pp_ppg12_notebins_rbkgbin
+  eff_outfile: /sphenix/user/shuhangli/ppg12/efficiencytool/results/MC_efficiency
+  response_outfile: /sphenix/user/shuhangli/ppg12/efficiencytool/results/MC_response
+  data_outfile: /sphenix/user/shuhangli/ppg12/efficiencytool/results/data_histo
+  final_outfile: /sphenix/user/shuhangli/ppg12/efficiencytool/results/Photon_final
+analysis:
+  isbackground: 0
+  eta_bins: [-0.7, 0.7]
+  #eta_bins: [-0.7, 0.7]
+  vertex_cut: 60.0
+  #vertex_cut: 60.0
+  truth_iso_max: 4.0
+  reco_iso_min: -20.0
+  reco_iso_max_b: 0.490
+  reco_iso_max_s: 0.037
+  #reco_iso_max_b: 0
+  #reco_iso_max_s: 0.0293956
+  #reco_iso_max_b: 0.330117
+  #reco_iso_max_s: 0.025
+  #reco_iso_max_b: 1.08128
+  #reco_iso_max_s: 0.0299107
+  #reco_iso_max_b: -0.109478
+  #reco_iso_max_s: 0.0369506
+  #reco_iso_max_b: 3.0
+  #reco_iso_max_s: 0.0
+  reco_noniso_min_shift: 0.8
+  reco_noniso_max: 20.0
+
+  # L1 trigger-efficiency correction on data clusters: weight *= 1/eps_L1(ET^reco)
+  # Gumbel-CDF parametrization eps_L1(ET) = p0 * exp(-exp(-(ET - mu)/beta))
+  # measured in plot_trigger_bit30.C with scaled[10]/live[30].
+  apply_trigger_eff_correction: 1
+  trigger_eff_p0: 1.000
+  trigger_eff_mu: -2.04
+  trigger_eff_beta: 3.33
+  reco_min_ET: 5.0
+  cone_size: 3
+  reco_cone_size: 4  # the stored topo-cluster R = 0.4 cone, use_topo_iso 2 above (truth stays at cone_size 3)
+  eff_dR: 0.1
+  trigger_used: 30
+  pT_bins: [11, 13, 15, 17, 19, 21, 23, 25, 35]
+  pT_bins_truth: [9, 11, 13, 15, 17, 19, 21, 23, 25, 35, 45]
+  use_topo_iso: 2  # 0: standard cone (size set by cone_size), 1: cluster_iso_topo_03, 2: cluster_iso_topo_04
+  iso_threshold: 1
+  iso_hcalonly: 0
+  iso_emcalinnerr: 0.0
+  n_nt_fail: 0
+  weta_fail: 0
+  wphi_fail: 0
+  et1_fail: 0
+  e11_to_e33_fail: 0
+  e32_to_e35_fail: 0
+  bdt_fail: 0
+  weta_on: 1
+  wphi_on: 0
+  et1_on: 0
+  e11_to_e33_on: 0
+  e32_to_e35_on: 0
+  et2_on: 0
+  et3_on: 0
+  et4_on: 0
+  bdt_on: 1
+  mc_iso_shift: 0.1
+  mc_iso_scale: 1.2
+  vertex_reweight_on: 1
+  # Path to data vertex scan output file (h_vertexz). Used for on-the-fly vertex reweighting.
+  # Leave empty ("") to use the pre-made vertex_reweight_file instead.
+  vertex_scan_data_file: ""
+  # Data-driven iterative truth-vertex reweight (standalone tool in
+  # efficiencytool/truth_vertex_reweight/). When on, forces vertex_reweight_on
+  # off and applies w(z_h) (single MC) or w(z_h)*w(z_mb) (double MC) per event.
+  # Flip truth_vertex_reweight_on to 1 to switch the nominal 1.5 mrad
+  # analysis from the f(z_r) reco-level reweight to the truth-level one.
+  truth_vertex_reweight_on: 0
+  truth_vertex_reweight_file: "/sphenix/user/shuhangli/ppg12/efficiencytool/truth_vertex_reweight/output/1p5mrad/reweight.root"
+  fit_option: 1
+  cluster_escale: 1.0
+  cluster_eres: 0.0   # legacy multiplicative smear (retired); see additive eres_data/_mc params below
+  # Additive ET-dependent smearing on the response-matrix arm only.
+  # sigma_extra(pT) = sqrt(max(0, sigma_data^2(pT) - sigma_MC^2(pT)));
+  # each sigma = sqrt(p0^2/pT + p1^2/pT^2 + p2^2); smear added in GeV = sigma_extra * pT_truth.
+  # Nominal data fit: f_energy_example_cE_0p05 (from function_compare_wide.root).
+  cluster_eres_data_p0: 0.15
+  cluster_eres_data_p1: 0.05
+  cluster_eres_data_p2: 0.05
+  # MC fit: PPG12 PYTHIA tight+iso prompt-photon sigma vs ET (smearing OFF), 2-param form.
+  cluster_eres_mc_p0: 0.185
+  cluster_eres_mc_p1: 0.000
+  cluster_eres_mc_p2: 0.040
+  # ET-dependent residual escale non-linearity: cluster_Et *= 1 + slope*(ET - ref_ET).
+  # Nominal slope = 0 (no NL applied); syst variant uses slope = 5e-4 /GeV.
+  cluster_escale_nl_slope: 0.0
+  cluster_escale_nl_ref_ET: 10.0
+  mc_purity_correction: 0
+  mc_purity_correction_file: ""
+  # Polynomial order of the smooth fit to the MC purity nonclosure ratio
+  # (default 1 = pol1, linear; 2 = legacy pol2). Only used when the
+  # mc_purity_correction variant turns the correction on.
+  mc_purity_corr_fitorder: 1
+
+  # Data-driven tower mask (phi-symmetry z<-2 at tight-selection level).
+  # Nominal production applies this mask symmetrically to data and MC to
+  # correct for MC not emulating all Run-24 data dead towers. Switched on
+  # as nominal on 2026-04-23. Other single-level masks (preselect, common,
+  # OR) are available as systematic cross-checks via VARIANTS in
+  # make_bdt_variations.py.
+  tower_mask_on: 1
+  tower_mask_file: "/sphenix/user/shuhangli/ppg12/efficiencytool/tower_masks_bdt_nom.root"
+  tower_mask_name: "mask_phisymm_tight"
+
+  tight:
+    reta77_min: 0.0
+    reta77_max: 1.0
+
+    rhad33_max: 1.0
+    rhad33_min: 0.00
+
+    w72_max: 1.0
+    w72_min: 0.0
+
+    re11_E_max: 1.0
+    re11_E_min: 0.0
+
+    CNN_max: 1.0
+    CNN_min: 0.0
+    #CNN_min: 0.8
+
+    #correlation
+    et1_max: 1.0
+    et1_min: 0.6
+    et1_min_b: 0.6
+    et1_min_s: 0.0
+    #correlation
+    e32_over_e35_max: 1.0
+    e32_over_e35_min: 0.8
+
+    #correlation
+    weta_cogx_max: 1.0
+    weta_cogx_min: 0.0
+    weta_cogx_max_b: 1.0
+    weta_cogx_max_s: 0.0
+
+
+    wphi_cogx_max: 1.0
+    wphi_cogx_min: 0.0
+    wphi_cogx_max_b: 1.0
+    wphi_cogx_max_s: 0.0
+
+    #correlation
+    prob_max: 1.0
+    prob_min: 0.0
+
+    #small correlation
+    e11_over_e33_max: 1.0
+    e11_over_e33_min: 0.0
+
+    #small correlation
+    et4_max: 1.0
+    et4_min: 0.0
+
+    et2_max: 1.0
+    et2_min: 0.0
+
+    et3_max: 1.0
+    et3_min: 0.0
+
+    #w32 small correlation
+    w32_max: 1.0
+    w32_min: 0.0
+
+    #bdt
+    bdt_max: 1.0
+    bdt_min: 0.7
+    bdt_min_slope: -0.0015625
+    bdt_min_intercept: 0.815625
+
+
+  non_tight:
+    reta77_min: 0.0
+    reta77_max: 1.0
+
+    rhad33_max: 1.0
+    rhad33_min: 0.00
+
+    w72_max: 1.0
+    w72_min: 0.0
+
+    re11_E_max: 1.0
+    re11_E_min: 0.0
+
+    CNN_max: 1.0
+    CNN_min: 0.0
+    #correlation
+    et1_max: 1.0
+    et1_min: 0.6
+    #correlation
+    e32_over_e35_max: 1.0
+    e32_over_e35_min: 0.8
+
+    #correlation
+    weta_cogx_max: 1.0
+    weta_cogx_min: 0.0
+    weta_cogx_max_b: 1.0
+    weta_cogx_max_s: 0.0
+
+
+    wphi_cogx_max: 1.0
+    wphi_cogx_min: 0.0
+    wphi_cogx_max_b: 1.0
+    wphi_cogx_max_s: 0.0
+
+    #correlation
+    prob_max: 1.0
+    prob_min: 0.0
+
+    #small correlation
+    e11_over_e33_max: 1.0
+    e11_over_e33_min: 0.0
+
+    #small correlation
+    et4_max: 1.0
+    et4_min: 0.0
+
+    #w32 small correlation
+    w32_max: 1.0
+    w32_min: 0.0
+
+    #bdt
+    bdt_max: 0.5
+    bdt_max_slope: 0.0015625
+    bdt_max_intercept: 0.684375
+    bdt_min: 0.02
+
+    bdt_min_intercept: 0.7333333333333333
+    bdt_min_slope: -0.01333333333333333
+
+  common:
+    wr_cogx_bound: 0.0
+    cluster_weta_cogx_bound: 2.0
+
+    npb_cut_on: 1
+    npb_score_cut: 0.5
+
+    prob_max: 1.0
+    prob_min: 0.0
+
+    e11_over_e33_max: 0.98
+
+    e11_over_e33_min: 0.0
+
+    e32_over_e35_max: 1.0
+    e32_over_e35_min: 0.8
+
+    et1_max: 1.0
+    et1_min: 0.6
+
+
+
+
+
+
+  # Run range for data processing (-1 = no bound)
+  run_min: 47289
+  run_max: 54000
+  # Optional run list file (one run number per line). If set, only listed runs are processed.
+  run_list_file: ""
+  # Total luminosity (pb^-1) for the selected run range.
+  # Nominal switched to all-z (beam-delivered) 64.3718 pb^-1 on 2026-04-22;
+  # paired with vertex_cut_truth=9999 to widen the MBD-eff truth denominator.
+  lumi: 64.3718
+
+  unfold:
+    resultit: 2
+    resultleak: 1
+    reweight: 1
+    # Truth-pT reweight for unfolding response prior. Re-derived 2026-04-27
+    # from R = (data unfolded with iter=1, no-truth-reweight variant) / mc_truth_prior
+    # (both unit-area normalized) on allz nominal with iso 0.490+0.037*ET and the
+    # L1 trigger-efficiency correction enabled. Fit range [8,35] GeV, rational(2,2)
+    # form (parameter-bounded). Iter=1 captures the prior-bias correction on the
+    # first round of iterative-prior reweighting. Loader: RecoEffCalculator_TTreeReader.C ~line 606.
+    truth_reweight:
+      formula: "([0] + [1]*x + [3]*x*x) / (1 + [2]*x + [4]*x*x)"
+      params: [4.05592, -0.984728, -0.478818, 0.0723232, 0.0522681]
+      xmin: 0
+      xmax: 100
+      clamp_pT_min: 10
+      clamp_pT_max: 30
+
+
+
+
+  lumi_target: 64.3718
+  vertex_cut_truth: 9999.0
+  jet_cone_size: 3
+  jet_eta: 0.8
+  b2bjet_pT_min: 8.0
+  b2bjet_dphi: 2.749
+  xjgamma_bins: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.75, 0.9, 1.05, 1.2, 1.35, 1.5, 1.7, 1.9, 2.3]
+  xjgamma_bins_truth: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.75, 0.9, 1.05, 1.2, 1.35, 1.5, 1.7, 1.9, 2.3]
+photonjet:
+  apply_shower_shape_windows: 1
+  count_fragmentation_as_signal: 1
+  data_files_list: /sphenix/user/shuhangli/ppg12/efficiencytool/photonjet/lists/pp_data.list
+  random_seed: 42
+  # Simulation weights as in PPG12: the sample cross section and truth-pT window from CrossSectionWeights.h,
+  # times, per run period, its luminosity fraction, its single-interaction fraction and our truth-vertex
+  # reweight. The producer's weight columns are not used.
+  sample_weights: 1
+  jet_input: towerinfo_calib
+  periods:
+  - name: 0mrad
+    lumi_fraction: 0.733358          # 47.2076 / 64.3718 pb^-1
+    single_fraction: 0.776           # 1 - 0.224 double-interaction fraction
+    truth_vertex_reweight_file: /sphenix/user/shuhangli/ppg12/efficiencytool/truth_vertex_reweight/output/0mrad/reweight.root
+  - name: 1p5mrad
+    lumi_fraction: 0.266642          # 17.1642 / 64.3718 pb^-1
+    single_fraction: 0.921           # 1 - 0.079
+    truth_vertex_reweight_file: /sphenix/user/shuhangli/ppg12/efficiencytool/truth_vertex_reweight/output/1p5mrad/reweight.root
+  sim_inclusive_files_list: /sphenix/user/shuhangli/ppg12/efficiencytool/photonjet/lists/pp_sim_inclusive.list
+  sim_signal_files_list: /sphenix/user/shuhangli/ppg12/efficiencytool/photonjet/lists/pp_sim_signal.list
+  system: pp
+  threshold_source: formula
+xsec:
+  trigger_efficiency: 1.0  # data clusters already carry PPG12's L1 weight (apply_trigger_eff_correction)
+  event_efficiency_from_mc: 1 # the MBD and vertex efficiency from simulation, as PPG12
+  purity_fit: pade  # PPG12's purity fit over the reco range, S = A P_fit (PhotonXsec.C)
+  rbkg_file: /sphenix/user/shuhangli/ppg12/efficiencytool/results/photonjet/closure_pj_pp_ppg12_notebins.root  # R_bkg of the inclusive simulation per reco ET bin
+  spectra_var_type: pj_pp_ppg12_notebins  # only PhotonXsec.C reads rbkg, so this variation takes the nominal spectra

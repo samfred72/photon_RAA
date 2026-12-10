@@ -1,0 +1,188 @@
+{
+ "system": "auau",
+ "floor_gev": 0.2,
+ "model": "metadata/photon_id/auau_floor200_v4allz.tmva.root",
+ "test_only": false,
+ "model_sha256": "4536a9f0508e8ec4f0752be656405f4c9d3f5dd5344bd356d3947786665549b6",
+ "axis": "cent_value",
+ "bins": [
+  0.0,
+  10.0,
+  20.0,
+  30.0,
+  40.0,
+  50.0,
+  60.0,
+  80.0
+ ],
+ "npz": [
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_000.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_001.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_002.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_003.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_004.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_005.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_006.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_007.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_008.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_009.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_010.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_011.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_012.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_013.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_014.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_015.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_016.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_017.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_018.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_019.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_020.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_021.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_022.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_023.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_024.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_025.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_026.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_027.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_028.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_029.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_030.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_031.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_032.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_033.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_034.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_035.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_036.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_037.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_038.npz",
+  "/sphenix/user/shuhangli/claude_tmp/auau_v4/floor_id/out/v4_lines/v4_lines_039.npz"
+ ],
+ "lines": {
+  "tight": {
+   "intercept": 0.584653316838758,
+   "slope": 0.0009562695873710715,
+   "target_efficiency": [
+    0.6866566928244792,
+    0.705937175936257,
+    0.7278558664284,
+    0.7567346716421975,
+    0.7642504610044474,
+    0.7713784694632435,
+    0.7638678675417581
+   ],
+   "achieved_efficiency": [
+    0.679063399762886,
+    0.7230411782465445,
+    0.7217080521697383,
+    0.7488764197968022,
+    0.7602776873847489,
+    0.7780639504616818,
+    0.7634877865030508
+   ],
+   "bin_thresholds": [
+    0.5830312306914736,
+    0.6136375779051281,
+    0.6027947072769062,
+    0.610981636485002,
+    0.6239513648302737,
+    0.6428711752315109,
+    0.650928304425947
+   ],
+   "photons": [
+    70852,
+    76181,
+    74986,
+    73426,
+    73752,
+    72994,
+    147337
+   ]
+  },
+  "nt_high": {
+   "intercept": 0.4984431971385764,
+   "slope": 0.00120874255820759,
+   "target_efficiency": [
+    0.7819257042849884,
+    0.7927435974849372,
+    0.8055903768703492,
+    0.8237953858306322,
+    0.8321401453519904,
+    0.8406718360413185,
+    0.8392460821110787
+   ],
+   "achieved_efficiency": [
+    0.769364308699825,
+    0.8036518291962563,
+    0.8045635185234578,
+    0.825974450467137,
+    0.831543551361319,
+    0.8471929199660246,
+    0.8353502514643301
+   ],
+   "bin_thresholds": [
+    0.49057525948210745,
+    0.5289218607942323,
+    0.5268861017347231,
+    0.5424341641106109,
+    0.5515268610982111,
+    0.5720494184722136,
+    0.5783384462152178
+   ],
+   "photons": [
+    70852,
+    76181,
+    74986,
+    73426,
+    73752,
+    72994,
+    147337
+   ]
+  },
+  "nt_low": {
+   "intercept": 0.12374829734658671,
+   "slope": 0.0,
+   "target_efficiency": [
+    0.9887229718286005,
+    0.9896299602263031,
+    0.9905449017149868,
+    0.9910249775283959,
+    0.9915798893589326,
+    0.9923144368030249,
+    0.9925952069066154
+   ],
+   "achieved_efficiency": [
+    0.9825410715293852,
+    0.9859545030913219,
+    0.9878510655322327,
+    0.9888731511998474,
+    0.9904273782405901,
+    0.9936159136367373,
+    0.995344007275837
+   ],
+   "bin_thresholds": [
+    0.09185062699909109,
+    0.10098800101226828,
+    0.10788766461155098,
+    0.10749986271121,
+    0.11289994683531304,
+    0.1387086258213886,
+    0.16504391333259016
+   ],
+   "photons": [
+    70852,
+    76181,
+    74986,
+    73426,
+    73752,
+    72994,
+    147337
+   ]
+  }
+ },
+ "zmax_cm": 30.0,
+ "reference": {
+  "lines": "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/ppg12/efficiencytool/photonjet/metadata/photon_id/auau_floor200_v3_lines.json",
+  "model": "/sphenix/user/shuhangli/ppg12/efficiencytool/photonjet/metadata/photon_id/auau_floor200_v3.tmva.root",
+  "floor_gev": 0.2
+ }
+}

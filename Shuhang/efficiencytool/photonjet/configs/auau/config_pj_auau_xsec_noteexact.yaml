@@ -1,0 +1,278 @@
+# config_pj_auau_xsec_noteexact_nw.yaml (the selection behind the PPG19 note's 16 October 2026 figures, the producer's
+# TreeToHists v8 profile) with the producer's frozen simulation weights of that package (selection 6f324813, recorded in
+# meta/package of v8/auau_sim_r03/packages/AuAu/*.root): w_cent per family and 5 % slice (photonjet for the signal,
+# inclusivejet for the inclusive simulation, auau_weights_{photonjet,inclusivejet}.json of
+# the474_tth_refill_20261012/refill3/freezes_the482_code_p_6f324813586b) and w_vtx of the truth vertex, h_w_iterative of
+# the474_auau_weight_freeze_20261012/vertex.root (sha256 ffaeaf54..., 0.25 cm bins over +-60 cm). Our slices keep our
+# centrality labels (lo < cent_value <= hi), the producer's are floor(cent_value / 5). Data take no weight, so the data
+# spectrum of this variation is that of pj_auau_xsec_noteexact_nw.
+output:
+  directory: /sphenix/user/shuhangli/ppg12/efficiencytool/results/photonjet
+  var_type: pj_auau_xsec_noteexact
+photonjet:
+  system: auau
+  threshold_source: tree          # BDT thresholds stored in the tree
+  score_branch: pho_bdt_score_nominal_retrained_v1
+  tight_score_line: [0.7271262500094734, 0.0011585440145489856]
+  nontight_score_line: [0.1, 0.632344067109779, 0.0016043684170035637]
+  isolation_line: [3.059196113029283, -0.02356487430593699, 0.8]
+  region_leaders: 1  # each ABCD region keeps the event's highest-ET candidate, as the note's ABCD counts
+  preselection_et1: [0.6, 1.0]      # the note's preselection windows
+  preselection_e11e33: [-1.0, 0.98]
+  preselection_e32e35: [0.8, 1.0]
+  centrality_weights_signal: [3.31802, 2.46543, 1.9508, 1.56835, 1.36394, 1.07857, 0.838949, 0.615371, 0.502537, 0.378955, 0.271027, 0.21901, 0.126716, 0.101068, 0.0588708, 0.0432426]
+  centrality_weights_inclusive: [2.07848, 1.82226, 1.31868, 1.30176, 1.10599, 1.06065, 0.763182, 0.674996, 0.495493, 0.431433, 0.379324, 0.309534, 0.190611, 0.160568, 0.105047, 0.0909177]
+  truth_vertex_weights:  # the producer's h_w_iterative
+    edges: [-60, -59.75, -59.5, -59.25, -59, -58.75, -58.5, -58.25, -58, -57.75, -57.5, -57.25, -57, -56.75, -56.5, -56.25, -56, -55.75, -55.5, -55.25, -55, -54.75, -54.5, -54.25, -54, -53.75, -53.5, -53.25, -53, -52.75, -52.5, -52.25, -52, -51.75, -51.5, -51.25, -51, -50.75, -50.5, -50.25, -50, -49.75, -49.5, -49.25, -49, -48.75, -48.5, -48.25, -48, -47.75, -47.5, -47.25, -47, -46.75, -46.5, -46.25, -46, -45.75, -45.5, -45.25, -45, -44.75, -44.5, -44.25, -44, -43.75, -43.5, -43.25, -43, -42.75, -42.5, -42.25, -42, -41.75, -41.5, -41.25, -41, -40.75, -40.5, -40.25, -40, -39.75, -39.5, -39.25, -39, -38.75, -38.5, -38.25, -38, -37.75, -37.5, -37.25, -37, -36.75, -36.5, -36.25, -36, -35.75, -35.5, -35.25, -35, -34.75, -34.5, -34.25, -34, -33.75, -33.5, -33.25, -33, -32.75, -32.5, -32.25, -32, -31.75, -31.5, -31.25, -31, -30.75, -30.5, -30.25, -30, -29.75, -29.5, -29.25, -29, -28.75, -28.5, -28.25, -28, -27.75, -27.5, -27.25, -27, -26.75, -26.5, -26.25, -26, -25.75, -25.5, -25.25, -25, -24.75, -24.5, -24.25, -24, -23.75, -23.5, -23.25, -23, -22.75, -22.5, -22.25, -22, -21.75, -21.5, -21.25, -21, -20.75, -20.5, -20.25, -20, -19.75, -19.5, -19.25, -19, -18.75, -18.5, -18.25, -18, -17.75, -17.5, -17.25, -17, -16.75, -16.5, -16.25, -16, -15.75, -15.5, -15.25, -15, -14.75, -14.5, -14.25, -14, -13.75, -13.5, -13.25, -13, -12.75, -12.5, -12.25, -12, -11.75, -11.5, -11.25, -11, -10.75, -10.5, -10.25, -10, -9.75, -9.5, -9.25, -9, -8.75, -8.5, -8.25, -8, -7.75, -7.5, -7.25, -7, -6.75, -6.5, -6.25, -6, -5.75, -5.5, -5.25, -5, -4.75, -4.5, -4.25, -4, -3.75, -3.5, -3.25, -3, -2.75, -2.5, -2.25, -2, -1.75, -1.5, -1.25, -1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75, 4, 4.25, 4.5, 4.75, 5, 5.25, 5.5, 5.75, 6, 6.25, 6.5, 6.75, 7, 7.25, 7.5, 7.75, 8, 8.25, 8.5, 8.75, 9, 9.25, 9.5, 9.75, 10, 10.25, 10.5, 10.75, 11, 11.25, 11.5, 11.75, 12, 12.25, 12.5, 12.75, 13, 13.25, 13.5, 13.75, 14, 14.25, 14.5, 14.75, 15, 15.25, 15.5, 15.75, 16, 16.25, 16.5, 16.75, 17, 17.25, 17.5, 17.75, 18, 18.25, 18.5, 18.75, 19, 19.25, 19.5, 19.75, 20, 20.25, 20.5, 20.75, 21, 21.25, 21.5, 21.75, 22, 22.25, 22.5, 22.75, 23, 23.25, 23.5, 23.75, 24, 24.25, 24.5, 24.75, 25, 25.25, 25.5, 25.75, 26, 26.25, 26.5, 26.75, 27, 27.25, 27.5, 27.75, 28, 28.25, 28.5, 28.75, 29, 29.25, 29.5, 29.75, 30, 30.25, 30.5, 30.75, 31, 31.25, 31.5, 31.75, 32, 32.25, 32.5, 32.75, 33, 33.25, 33.5, 33.75, 34, 34.25, 34.5, 34.75, 35, 35.25, 35.5, 35.75, 36, 36.25, 36.5, 36.75, 37, 37.25, 37.5, 37.75, 38, 38.25, 38.5, 38.75, 39, 39.25, 39.5, 39.75, 40, 40.25, 40.5, 40.75, 41, 41.25, 41.5, 41.75, 42, 42.25, 42.5, 42.75, 43, 43.25, 43.5, 43.75, 44, 44.25, 44.5, 44.75, 45, 45.25, 45.5, 45.75, 46, 46.25, 46.5, 46.75, 47, 47.25, 47.5, 47.75, 48, 48.25, 48.5, 48.75, 49, 49.25, 49.5, 49.75, 50, 50.25, 50.5, 50.75, 51, 51.25, 51.5, 51.75, 52, 52.25, 52.5, 52.75, 53, 53.25, 53.5, 53.75, 54, 54.25, 54.5, 54.75, 55, 55.25, 55.5, 55.75, 56, 56.25, 56.5, 56.75, 57, 57.25, 57.5, 57.75, 58, 58.25, 58.5, 58.75, 59, 59.25, 59.5, 59.75, 60]
+    weights: [0.288586, 0.291591, 0.294613, 0.297655, 0.300714, 0.303792, 0.306888, 0.310002, 0.313134, 0.316284, 0.319452, 0.322638, 0.325841, 0.329062, 0.332301, 0.335556, 0.338829, 0.342119, 0.345426, 0.34875, 0.35209, 0.355447, 0.358821, 0.362211, 0.365617, 0.369039, 0.372477, 0.375931, 0.3794, 0.382885, 0.386385, 0.3899, 0.39343, 0.396975, 0.400534, 0.404108, 0.407696, 0.411298, 0.414914, 0.418544, 0.422187, 0.425843, 0.429512, 0.433194, 0.436889, 0.440597, 0.444316, 0.448047, 0.451791, 0.455545, 0.459311, 0.463088, 0.466876, 0.470675, 0.474483, 0.478302, 0.482131, 0.48597, 0.489817, 0.493674, 0.49754, 0.501414, 0.505296, 0.509186, 0.513085, 0.51699, 0.520903, 0.524822, 0.528749, 0.532681, 0.536619, 0.540564, 0.544513, 0.548468, 0.552427, 0.556391, 0.560359, 0.564331, 0.568306, 0.572285, 0.576266, 0.58025, 0.584237, 0.588225, 0.592214, 0.596205, 0.600197, 0.60419, 0.608182, 0.612175, 0.616167, 0.620158, 0.624148, 0.628136, 0.632122, 0.636107, 0.640088, 0.644067, 0.648042, 0.652014, 0.655981, 0.659944, 0.663902, 0.667855, 0.671802, 0.675744, 0.679679, 0.683607, 0.687529, 0.691442, 0.695348, 0.699246, 0.703135, 0.707015, 0.710886, 0.714747, 0.718598, 0.722438, 0.726267, 0.730085, 0.733891, 0.737685, 0.741467, 0.745236, 0.748991, 0.752733, 0.75646, 0.760173, 0.763872, 0.767554, 0.771222, 0.774873, 0.778508, 0.782126, 0.785726, 0.789309, 0.792874, 0.796421, 0.799949, 0.803458, 0.806947, 0.810416, 0.813865, 0.817293, 0.820699, 0.824085, 0.827448, 0.83079, 0.834108, 0.837404, 0.840676, 0.843924, 0.847148, 0.850348, 0.853523, 0.856672, 0.859796, 0.862894, 0.865965, 0.86901, 0.872028, 0.875018, 0.877981, 0.880915, 0.883821, 0.886698, 0.889546, 0.892364, 0.895152, 0.897911, 0.900638, 0.903335, 0.906001, 0.908635, 0.911237, 0.913807, 0.916345, 0.91885, 0.921322, 0.92376, 0.926165, 0.928536, 0.930873, 0.933175, 0.935442, 0.937674, 0.939871, 0.942031, 0.944157, 0.946245, 0.948298, 0.950313, 0.952292, 0.954233, 0.956137, 0.958003, 0.959832, 0.961622, 0.963374, 0.965087, 0.846216, 0.847648, 0.852195, 0.860276, 0.874179, 0.875551, 0.871118, 0.867234, 0.861433, 0.870886, 0.892817, 0.912025, 0.909431, 0.898701, 0.90744, 0.911856, 0.903391, 0.906018, 0.917515, 0.916298, 0.911878, 0.918371, 0.928211, 0.941818, 0.946383, 0.948461, 0.953478, 0.954539, 0.963489, 0.961559, 0.95111, 0.958372, 0.975025, 0.979166, 0.96843, 0.960991, 0.96335, 0.979005, 0.997934, 1.00886, 1.0184, 1.01281, 1.00869, 1.02698, 1.03534, 1.02794, 1.02865, 1.03536, 1.03512, 1.0324, 1.03252, 1.04162, 1.04818, 1.0406, 1.03287, 1.02346, 1.0214, 1.03528, 1.04664, 1.05686, 1.06671, 1.07064, 1.07089, 1.06804, 1.0701, 1.06484, 1.06492, 1.07725, 1.06883, 1.05595, 1.06584, 1.08731, 1.09519, 1.08731, 1.0825, 1.08326, 1.07677, 1.06889, 1.07769, 1.07587, 0.965087, 0.963374, 0.961622, 0.959832, 0.958003, 0.956137, 0.954233, 0.952292, 0.950313, 0.948298, 0.946245, 0.944157, 0.942031, 0.939871, 0.937674, 0.935442, 0.933175, 0.930873, 0.928536, 0.926165, 0.92376, 0.921322, 0.91885, 0.916345, 0.913807, 0.911237, 0.908635, 0.906001, 0.903335, 0.900638, 0.897911, 0.895152, 0.892364, 0.889546, 0.886698, 0.883821, 0.880915, 0.877981, 0.875018, 0.872028, 0.86901, 0.865965, 0.862894, 0.859796, 0.856672, 0.853523, 0.850348, 0.847148, 0.843924, 0.840676, 0.837404, 0.834108, 0.83079, 0.827448, 0.824085, 0.820699, 0.817293, 0.813865, 0.810416, 0.806947, 0.803458, 0.799949, 0.796421, 0.792874, 0.789309, 0.785726, 0.782126, 0.778508, 0.774873, 0.771222, 0.767554, 0.763872, 0.760173, 0.75646, 0.752733, 0.748991, 0.745236, 0.741467, 0.737685, 0.733891, 0.730085, 0.726267, 0.722438, 0.718598, 0.714747, 0.710886, 0.707015, 0.703135, 0.699246, 0.695348, 0.691442, 0.687529, 0.683607, 0.679679, 0.675744, 0.671802, 0.667855, 0.663902, 0.659944, 0.655981, 0.652014, 0.648042, 0.644067, 0.640088, 0.636107, 0.632122, 0.628136, 0.624148, 0.620158, 0.616167, 0.612175, 0.608182, 0.60419, 0.600197, 0.596205, 0.592214, 0.588225, 0.584237, 0.58025, 0.576266, 0.572285, 0.568306, 0.564331, 0.560359, 0.556391, 0.552427, 0.548468, 0.544513, 0.540564, 0.536619, 0.532681, 0.528749, 0.524822, 0.520903, 0.51699, 0.513085, 0.509186, 0.505296, 0.501414, 0.49754, 0.493674, 0.489817, 0.48597, 0.482131, 0.478302, 0.474483, 0.470675, 0.466876, 0.463088, 0.459311, 0.455545, 0.451791, 0.448047, 0.444316, 0.440597, 0.436889, 0.433194, 0.429512, 0.425843, 0.422187, 0.418544, 0.414914, 0.411298, 0.407696, 0.404108, 0.400534, 0.396975, 0.39343, 0.3899, 0.386385, 0.382885, 0.3794, 0.375931, 0.372477, 0.369039, 0.365617, 0.362211, 0.358821, 0.355447, 0.35209, 0.34875, 0.345426, 0.342119, 0.338829, 0.335556, 0.332301, 0.329062, 0.325841, 0.322638, 0.319452, 0.316284, 0.313134, 0.310002, 0.306888, 0.303792, 0.300714, 0.297655, 0.294613, 0.291591, 0.288586]
+  apply_shower_shape_windows: 0
+  count_fragmentation_as_signal: 1
+  random_seed: 42
+  jet_input: towerinfo_sub1       # the background-subtracted jets, the tree also holds towerinfo_retower_unsubtracted
+  sample_weights: 1               # the embedded photon samples of photonjet.sample_table
+  data_files_list: /sphenix/user/shuhangli/ppg12/efficiencytool/photonjet/lists/auau_data.list
+  sim_signal_files_list: /sphenix/user/shuhangli/ppg12/efficiencytool/photonjet/lists/auau_sim_signal.list
+  sim_inclusive_files_list: /sphenix/user/shuhangli/ppg12/efficiencytool/photonjet/lists/auau_sim_inclusive.list
+  # Producer's auau_embedded_stitching.json: an owned event weighs 1 / (summed generator luminosity of the sample) pb,
+  # ownership by the generator-filter photon (embdiag_stitch_photon_pt). Jet samples: owned by the leading R = 0.4
+  # truth jet in the window, weight = cross_section_pb / events in the window (counted on every 10th part, 2026-10-09).
+  sample_table:
+  - {sample: run28_embeddedPhoton12, owner: stitch_photon, window: [12.0, 20.0], weight: 0.0002813937}
+  - {sample: run28_embeddedPhoton20, owner: stitch_photon, window: [20.0, 1000000000.0], weight: 1.307913e-05}
+  - {sample: run28_embeddedJet12, owner: leading_jet_r04, window: [12.0, 21.0], weight: 1.371899e-01}
+  - {sample: run28_embeddedJet20, owner: leading_jet_r04, window: [21.0, 31.0], weight: 5.910061e-03}
+  - {sample: run28_embeddedJet30, owner: leading_jet_r04, window: [31.0, 41.0], weight: 2.554861e-04}
+  - {sample: run28_embeddedJet40, owner: leading_jet_r04, window: [41.0, 1000000000.0], weight: 1.389747e-05}
+analysis:
+  isbackground: 0
+  eta_bins: [-0.7, 0.7]
+  vertex_cut: 10.0  # the note's Au+Au vertex window
+  run_min: 66000
+  run_max: 80000
+  # the 2108 runs of the producer's v8 data package (its run_*.root); our list has 341 more, 4.9 % of the bit-23 exposure
+  run_list_file: /sphenix/user/shuhangli/ppg12/efficiencytool/photonjet/lists/auau_runs_tth_v8.list
+  # Response smearing for the data-simulation resolution difference, the PPG12 values.
+  cluster_eres_data_p0: 0.15
+  cluster_eres_data_p1: 0.05
+  cluster_eres_data_p2: 0.05
+  cluster_eres_mc_p0: 0.185
+  cluster_eres_mc_p1: 0.0
+  cluster_eres_mc_p2: 0.04
+  truth_iso_max: 4.0
+  #iso ET
+  cone_size: 3
+  reco_iso_min: -20.0
+  reco_iso_max_b: 3.0
+  reco_iso_max_s: 0.0299107
+  reco_iso_max_cent_coeff: [0, 0, 0]
+  reco_noniso_min_shift: 0.0
+  reco_noniso_max: 100.0
+  iso_threshold: 1
+  iso_hcalonly: 0
+  iso_emcalinnerr: 0.0
+  reco_min_ET: 9.0
+  eff_dR: 0.1
+  trigger_used: [23]   # Photon 12 GeV + MBD N&S >= 2, vtx < 150 cm, the note's Au+Au sample
+  lumi_mb_bit: 14      # MBD N&S >= 2, vtx < 150 cm: its live count over the bit-23 prescale is the exposure
+  pT_bins: [16, 18, 20, 22, 24, 26, 28, 32] # inside the 15-35 GeV domain of the producer's photon ID, PPG12's edges
+  pT_bins_truth: [12, 14, 16, 18, 20, 22, 24, 26, 28, 32, 35]
+  centrality_bins: [0, 20, 50, 80]
+  xjgamma_bins: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.75, 0.9, 1.05, 1.2, 1.35, 1.5, 1.7, 1.9, 2.3]
+  xjgamma_bins_truth: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.75, 0.9, 1.05, 1.2, 1.35, 1.5, 1.7, 1.9, 2.3]
+  jet_cone_size: 3
+  b2bjet_pT_min: 8.0
+  b2bjet_dphi: 2.749
+  jet_eta: 0.8
+  # Non-physical background (NPB) veto (match RecoEffCalculator_TTreeReader.C)
+  npb_cut_on: 0
+  npb_weta_min: 0.4
+  # For ShowerShapeCheck: NPB bad-time uses cluster-MBD time (ns)
+  npb_delta_t_cut: -7.0
+  vertex_reweight_on: 1
+  vertex_reweight_file: "../reweightingDer/output/vtxz_reweighting.root"
+  centrality_reweight_on: 1
+  centrality_reweight_file: "../reweightingDer/output/centrality_reweighting.root"
+
+  # Run-by-run MBD t0 correction (data only)
+  mbd_t0_correction_on: 0
+  mbd_t0_correction_file: "/sphenix/user/shuhangli/ppg12/efficiencytool/MbdOut.corr"
+
+  n_nt_fail: 0     # reference: 2. Placeholder photon ID by the tree's BDT thresholds, see photonjet.threshold_source
+  weta_fail: 0
+  wphi_fail: 0
+  et1_fail: 0
+  e11_to_e33_fail: 0
+  e32_to_e35_fail: 0
+  bdt_fail: 0
+  weta_on: 1
+  wphi_on: 1
+  et1_on: 1
+  e11_to_e33_on: 1
+  e32_to_e35_on: 1
+  bdt_on: 1        # reference: 0
+  npb_score_cut: 0.5
+
+  tight:
+    reta77_min: 0.0
+    reta77_max: 1.0
+
+    rhad33_min: 0.00
+    rhad33_max: 1.0
+
+    w72_min: 0.0
+    w72_max: 1.0
+
+    re11_E_min: 0.0
+    re11_E_max: 1.0
+
+    CNN_min: 0.0
+    CNN_max: 1.0
+
+    #correlation
+    et1_min: 0.5
+    et1_max: 1.0
+    et1_min_b: 0.80
+    et1_min_s: 0.0
+
+    #correlation
+    e32_over_e35_max: 1.0
+    e32_over_e35_min: 0.9
+
+    #correlation
+    weta_cogx_max: 0.2
+    weta_cogx_min: 0.0
+    weta_cogx_max_b: 0.4
+    weta_cogx_max_s: 0.0
+
+
+    wphi_cogx_max: 2.0
+    wphi_cogx_min: 0.0
+    wphi_cogx_max_b: 0.6
+    wphi_cogx_max_s: 0.0
+
+    #correlation
+    prob_max: 1.0
+    prob_min: 0.0
+
+    #small correlation
+    e11_over_e33_max: 1.0
+    e11_over_e33_min: 0.2
+
+    #small correlation
+    et4_max: 1.0
+    et4_min: 0.0
+
+    et2_max: 1.0
+    et2_min: 0.0
+
+    et3_max: 1.0
+    et3_min: 0.0
+
+    #w32 small correlation
+    w32_max: 1.0
+    w32_min: 0.0
+
+    #bdt
+    bdt_max: 1.0
+    bdt_min: 0.0
+
+
+  non_tight:
+    reta77_min: 0.0
+    reta77_max: 1.0
+
+    rhad33_max: 1.0
+    rhad33_min: 0.00
+
+    w72_max: 1.0
+    w72_min: 0.0
+
+    re11_E_max: 1.0
+    re11_E_min: 0.0
+
+    CNN_max: 1.0
+    CNN_min: 0.0
+    #correlation
+    et1_max: 1.0
+    et1_min: 0.6
+    #correlation
+    e32_over_e35_max: 1.0
+    e32_over_e35_min: 0.8
+
+    #correlation
+    weta_cogx_max: 0.6
+    weta_cogx_min: 0.0
+    weta_cogx_max_b: 0.6
+    weta_cogx_max_s: 0.0
+
+    wphi_cogx_max: 0.8
+    wphi_cogx_min: 0.0
+    wphi_cogx_max_b: 1.8
+    wphi_cogx_max_s: 0.0
+
+    #correlation
+    prob_max: 1.0
+    prob_min: 0.0
+
+    #small correlation
+    e11_over_e33_max: 1.0
+    e11_over_e33_min: 0.0
+
+    #small correlation
+    et4_max: 1.0
+    et4_min: 0.0
+
+    #w32 small correlation
+    w32_max: 1.0
+    w32_min: 0.0
+
+    #bdt
+    bdt_max: 1.0
+    bdt_min: 0.0
+
+  common:
+    wr_cogx_bound: 2.0
+    cluster_weta_cogx_bound: 2.0
+
+    prob_max: 1.0
+    prob_min: 0.0
+
+    e11_over_e33_max: 0.98
+    e11_over_e33_min: 0.0
+
+    e32_over_e35_max: 1.0
+    e32_over_e35_min: 0.8
+
+    et1_max: 1.0
+    et1_min: 0.6
+
+
+
+
+
+
+    npb_cut_on: 1 # the note's NCB preselection, pho_npb_score > 0.5
+    npb_score_cut: 0.5
+  unfold:
+    resultit: 2
+    resultleak: 1
+    reweight: 0
+
+
+
+
+xsec:
+  sigma_mb_b: 6.324  # MBD N&S >= 2 trigger cross section (user, 2026-10-09)
+  sigma_inel_b: 6.825 # centrality is the percentile of sigma_inel: Glauber, sPHENIX_CentralityCalibration/glauber nominal (42 mb), small-b slope
+  trigger_efficiency: 0.89 # Photon 12 GeV plateau, PPG19 note
+  event_efficiency_from_mc: 0 # vertex and minimum-bias classifier taken as fully efficient (user, 2026-10-09)
+  # The data's share of the events inside |z| < 10 cm per class, of those inside 60 cm before the vertex cut (h_vertexz_centrality
+  # of pj_auau_xsec_noteexact_nw, bit-23 events of the producer's runs). The minimum-bias (bit 14) events kept in the trees give
+  # 0.556 / 0.557 / 0.514, but the trees are skimmed (those events are 75 % in 0-20 %), so neither sample is unbiased minimum bias.
+  vertex_fraction: [0.5328, 0.5368, 0.5223]
+  # <T_AA> in centrality_bins: PHENIX Run 7 Au+Au <N_coll> (PRC 87, 034911, arXiv:1208.2254, Table I, BBC centrality)
+  # averaged over its 10 % classes, / 42 mb; uncertainty 9.9 / 10.3 / 16.6 %. The sPHENIX Glauber ordered by impact
+  # parameter gives 18.641 / 5.682 / 0.830.
+  taa_per_mb: [18.687, 5.763, 0.8437]
+  taa_source: "PHENIX Run 7 <N_coll> (PRC 87, 034911) / 42 mb"
+  pp_reference: /sphenix/user/shuhangli/ppg12/efficiencytool/results/photonjet/xsec_pj_pp_ppg12.root

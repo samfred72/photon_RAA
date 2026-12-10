@@ -1,0 +1,161 @@
+{
+ "system": "auau",
+ "floor_gev": 0.2,
+ "model": "/sphenix/user/shuhangli/ppg12/efficiencytool/photonjet/metadata/photon_id/auau_floor200_v3.tmva.root",
+ "model_sha256": "650bf0fe2a1e64f128f872c23ee53db268f2769f8e74adc49df62b8cdeb5c385",
+ "axis": "cent_value",
+ "bins": [
+  0.0,
+  10.0,
+  20.0,
+  30.0,
+  40.0,
+  50.0,
+  60.0,
+  80.0
+ ],
+ "npz": [
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_000.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_001.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_002.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_003.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_004.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_005.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_006.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_007.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_008.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_009.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_010.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_011.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_012.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_013.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_014.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_015.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_016.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_017.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_018.npz",
+  "/gpfs/mnt/gpfs02/sphenix/user/shuhangli/claude_tmp/floor_id/out/auau_lines/auau_lines_019.npz"
+ ],
+ "lines": {
+  "tight": {
+   "intercept": 0.7103151611091174,
+   "slope": 0.0011646855857421698,
+   "target_efficiency": [
+    0.7040362535720929,
+    0.7204655615152021,
+    0.7289062255224489,
+    0.7440272486601666,
+    0.74592432072012,
+    0.7441048922618241,
+    0.7346275271429916
+   ],
+   "achieved_efficiency": [
+    0.7049493566005512,
+    0.7163326394481333,
+    0.7279192906601497,
+    0.7479498934590302,
+    0.7489748291381897,
+    0.747052446130912,
+    0.7307603459929329
+   ],
+   "bin_thresholds": [
+    0.7167294776518885,
+    0.7239898290481351,
+    0.738005423359462,
+    0.7533574836637603,
+    0.7644557626530774,
+    0.7758431127500625,
+    0.7893686616661753
+   ],
+   "photons": [
+    59139,
+    65813,
+    63834,
+    61948,
+    59990,
+    59032,
+    116881
+   ]
+  },
+  "nt_high": {
+   "intercept": 0.6215901640887892,
+   "slope": 0.0016009490802149158,
+   "target_efficiency": [
+    0.7967838482219854,
+    0.8102350599425645,
+    0.8134379797600025,
+    0.8211403112287725,
+    0.8238873145524254,
+    0.8242648055292044,
+    0.8199022937859874
+   ],
+   "achieved_efficiency": [
+    0.7985931449635604,
+    0.8068922553294942,
+    0.8117774226901024,
+    0.8232065603409311,
+    0.8263877312885481,
+    0.8264161810543434,
+    0.817626474790599
+   ],
+   "bin_thresholds": [
+    0.6319595692135129,
+    0.6406107164998962,
+    0.6589571145076696,
+    0.6792234410469579,
+    0.6954022734130219,
+    0.7110974259683637,
+    0.7311333976818909
+   ],
+   "photons": [
+    59139,
+    65813,
+    63834,
+    61948,
+    59990,
+    59032,
+    116881
+   ]
+  },
+  "nt_low": {
+   "intercept": 0.0887735235747307,
+   "slope": 0.0,
+   "target_efficiency": [
+    0.9900235039483252,
+    0.991612599334478,
+    0.9915875552213554,
+    0.9926067023955576,
+    0.9940323387231205,
+    0.994511451416181,
+    0.9960985960079055
+   ],
+   "achieved_efficiency": [
+    0.9911395187608854,
+    0.9919772689286311,
+    0.9916345521195601,
+    0.9925421321108026,
+    0.993565594265711,
+    0.9939354926141754,
+    0.9961413745604504
+   ],
+   "bin_thresholds": [
+    0.0977276871935341,
+    0.09158858847650635,
+    0.08912043384482778,
+    0.08823179121108705,
+    0.08478751561804289,
+    0.07894545983811406,
+    0.08976510726643676
+   ],
+   "photons": [
+    59139,
+    65813,
+    63834,
+    61948,
+    59990,
+    59032,
+    116881
+   ]
+  }
+ }
+}

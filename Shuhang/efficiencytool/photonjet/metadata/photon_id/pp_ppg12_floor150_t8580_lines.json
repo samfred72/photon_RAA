@@ -1,0 +1,16 @@
+{
+ "note": "Lines of config_pj_pp_ppg12_v3_floor150_t8580_rbkg (user 2026-11-10): nominal tight line 1.028128 - 0.0072287 E_T = straight-line fit to the scores at a photon efficiency falling linearly from 85 % at 11 GeV to 80 % at 34 GeV (signal simulation, tight shower-shape windows, PPG12 model on 150 MeV shapes), non-tight band 0.1 wide 0.02 below it. Tight-ID systematic (user 2026-11-12: 'let's use 80->75 % as the tight systematic variation so that the tight systematic doesn't blowup at lower ET bins'): the same construction at 80 -> 75 % (claude_tmp/rbkg_scan/design/tight_syst_lines_frozen.py), the non-tight band left at its nominal place (user 2026-11-12: 'we should keep the non-tight band when moving the tight otherwise we double count', 'let's pick 80 -> 75 % line with the band fixed'), as PPG12's tightup_p05 moves the tight line alone. Until then the band moved with the line (tight_eff80_75: non-tight 0.903217 .. 1.003217, slope -0.006033), which put a change of the non-tight definition into the tight term (14.5 and 17.6 % at 26-28 and 28-32 GeV against 10.0 and 12.1 % with the band fixed). The 90 -> 85 % line (1.035573 - 0.0094632 E_T, -25.7 % at 12-14 GeV with the per-bin R_bkg) was run on 2026-11-10 and is not part of the systematic.",
+ "syst_type": "photon_id_tight",
+ "mode": "max",
+ "variants": [
+  {
+   "name": "tight_eff80_75_ntfix",
+   "role": "max",
+   "label": "80 -> 75 % photon-efficiency line, non-tight band fixed",
+   "tight": [
+    1.023217,
+    -0.006033
+   ]
+  }
+ ]
+}

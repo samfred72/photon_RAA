@@ -1,0 +1,294 @@
+# config_pj_auau_v4pre_floor200_pfit.yaml with the efficiency of the minimum-bias classifier's MBD time windows on the event count
+# (xsec.minbias_efficiency 0.90, user 2026-11-30: "isn't this factor is the eff correction for the timing cut?"): N_evt comes from
+# the scaler count of bit 14, which holds the collisions of all five MBD time groups, the photons come from the three groups the
+# v4 classifier keeps, and the simulation has no such loss. Nothing else changed, the spectra are those of pj_auau_v4pre_floor200.
+#
+# collaborator_v4, the Au+Au R_AA working point (user 2026-11-29: "find the latest tree for AuAu and compute the RAA"):
+# config_pj_auau_v4pre_nocw_floor200.yaml with the centrality weights p_DATA/p_SIM per 5 % slice of 0-80 % of the leading tight isolated
+# candidate at 15-35 GeV (derive_cw.C on the spectra of pj_auau_v4pre_nocw_floor200), the vertex share of that data spectrum and the
+# photon-trigger efficiency measured in situ (histmakers/TriggerEfficiency.C). The data take no weight, so the data
+# spectrum of this var_type is a link to the one of pj_auau_v4pre_nocw_floor200.
+# p+p reference: the nominal pj_pp_ppg12_v4_floor150_t80q_rbkg of the PPG12 chain (h_unfold_sub_result, unfolded, pb/GeV
+# over |eta| < 0.7) re-binned into the odd bins (RebinReference.C). That chain has no bin-by-bin result, so the
+# non-unfolded R_AA is also divided by the unfolded p+p.
+# This config: the bounded purity fit in every class (xsec.purity_fit), no R_bkg correction, p+p without its R_bkg
+# correction (rbkg_correction variation of the nominal).
+# Data (lists/auau_data_v4pre.list, 349,645 parts): the 24 released runs of collaborator_v4/auau_data and the 1610 runs of the
+# producer's bulk waves auau_data_v4_bulk_wNNN_20261125 whose manifest passes (census of 2026-11-30), 1634 of the 2412 runs of
+# the campaign. PRELIMINARY: the wave runs are not released by the producer, hence v4pre in the names.
+output:
+  directory: /sphenix/user/shuhangli/ppg12/efficiencytool/results/photonjet
+  var_type: pj_auau_v4pre_floor200_pfit_mbeff
+photonjet:
+  floor_score_gev: 0.2   # shapes of the towers above 200 MeV (PhotonFloorShapes.h)
+  floor_score_model: /sphenix/user/shuhangli/ppg12/efficiencytool/photonjet/metadata/photon_id/auau_floor200_v3.tmva.root  # the 200 MeV model trained on the v3 embedding, kept: on the v4 embedding it separates like a v4 retrain (AUC 0.885 against 0.892 on the same events)
+  tight_score_line: [0.710315, 0.0011647]   # the v3 lines, frozen (metadata/photon_id/auau_floor200_v3_lines.json): tight photon efficiency on the v4 simulation 0.70 (0-10 %) to 0.79 (50-80 %)
+  nontight_score_line: [0.088774, 0.621590, 0.0016009]   # its 0.1 and WP80
+  system: auau
+  require_minimum_bias: 1      # the minimum-bias classifier (cent_mb_decision) in data and simulation
+  mbd_calo_core_cut: 1
+  mbd_calo_band_file: /sphenix/user/shuhangli/ppg12/efficiencytool/photonjet/metadata/mbd_calo_bands/mbd_calo_band_v4pre.yaml  # re-derived on v4 (DeriveMbdCaloBand.C)
+  centrality_weights_signal: [3.55545, 2.79035, 2.18626, 1.65872, 1.39789, 1.03988, 0.817649, 0.587381, 0.482867, 0.362206, 0.231401, 0.171485, 0.102356, 0.0646092, 0.041421, 0.0232868]
+  centrality_weights_inclusive: [2.36327, 3.95871, 1.18633, 1.76137, 1.24479, 1.00842, 0.802835, 0.67342, 0.653733, 0.292648, 0.444001, 0.20557, 0.155326, 0.0638553, 0.0474107, 0.0220005]
+  threshold_source: tree          # BDT thresholds stored in the tree
+  # The PPG19 note's preselection (its v8 selection): NCB > 0.5 (analysis.common below) and these three windows
+  preselection_et1: [0.6, 1.0]
+  preselection_e11e33: [-1.0, 0.98]
+  preselection_e32e35: [0.8, 1.0]
+  tower_mask_list: /sphenix/user/shuhangli/ppg12/efficiencytool/photonjet/metadata/tower_masks/tower_mask_auau_common.txt  # the scan's hot and cold centre towers
+  apply_shower_shape_windows: 0
+  count_fragmentation_as_signal: 1
+  random_seed: 42
+  jet_input: towerinfo_sub1       # the background-subtracted jets, the tree also holds towerinfo_retower_unsubtracted
+  sample_weights: 1               # the embedded photon samples of photonjet.sample_table
+  data_files_list: /sphenix/user/shuhangli/ppg12/efficiencytool/photonjet/lists/auau_data_v4pre.list
+  sim_signal_files_list: /sphenix/user/shuhangli/ppg12/efficiencytool/photonjet/lists/auau_sim_signal_v4.list
+  sim_inclusive_files_list: /sphenix/user/shuhangli/ppg12/efficiencytool/photonjet/lists/auau_sim_inclusive_v4.list
+  # collaborator_v4 embedded PYTHIA 8 samples (Blair's regenerated embedding in run 72955, 5,000,000 events each): an owned
+  # event weighs 1 / (summed generator luminosity of the sample) pb, the luminosity summed from the PHGenIntegral of the
+  # 10,000 embedding files of each sample (1778.19, 38271.1, 1.24009, 79.8232 pb^-1, claude_tmp/auau_v4/genint, 2026-11-30).
+  # Photon samples owned by the generator-filter photon (embdiag_stitch_photon_pt), the producer's windows. Jet samples
+  # (HardQCD and PromptPhoton on, truth-jet filter at 10 and 20 GeV) owned by the leading R = 0.4 truth jet. Jet20 is fully
+  # efficient from 21 GeV: weighted Jet20 / Jet10 0.85 at 20-21 GeV, 0.98 +- 0.04 at 21-22 GeV, 0.97 +- 0.03 at 21-26 GeV.
+  sample_table:
+  - {sample: PhotonJet12, owner: stitch_photon, window: [12.0, 20.0], weight: 5.623693e-04}
+  - {sample: PhotonJet20, owner: stitch_photon, window: [20.0, 1000000000.0], weight: 2.612937e-05}
+  - {sample: Jet10, owner: leading_jet_r04, window: [10.0, 21.0], weight: 8.063955e-01}
+  - {sample: Jet20, owner: leading_jet_r04, window: [21.0, 1000000000.0], weight: 1.252768e-02}
+analysis:
+  isbackground: 0
+  eta_bins: [-0.7, 0.7]
+  vertex_cut: 10.0  # the check's window, the nominal takes the minimum-bias classifier's 60 cm
+  run_min: 66000
+  run_max: 80000
+  run_list_file: /sphenix/user/shuhangli/ppg12/efficiencytool/photonjet/metadata/run_lists/auau_v4pre_runs.txt  # the 1634 runs of the data list (none of the 13 MBD-problem runs of v3 is among them)
+  # Response smearing for the data-simulation resolution difference, the PPG12 values.
+  cluster_eres_data_p0: 0.15
+  cluster_eres_data_p1: 0.05
+  cluster_eres_data_p2: 0.05
+  cluster_eres_mc_p0: 0.185
+  cluster_eres_mc_p1: 0.0
+  cluster_eres_mc_p2: 0.04
+  truth_iso_max: 4.0
+  #iso ET
+  cone_size: 3
+  reco_iso_min: -20.0
+  reco_iso_max_b: 3.0
+  reco_iso_max_s: 0.0299107
+  reco_iso_max_cent_coeff: [0, 0, 0]
+  reco_noniso_min_shift: 0.0
+  reco_noniso_max: 100.0
+  iso_threshold: 1
+  iso_hcalonly: 0
+  iso_emcalinnerr: 0.0
+  reco_min_ET: 9.0
+  eff_dR: 0.1
+  trigger_used: [23]   # Photon 12 GeV + MBD N&S >= 2, vtx < 150 cm, the PPG19 note's sample (user, 2026-10-21). Was [22], Photon 10 GeV + MBD
+  lumi_mb_bit: 14      # MBD N&S >= 2, vtx < 150 cm: its live count over the bit-23 prescale is the exposure
+  pT_bins: [15, 17, 19, 21, 23, 25, 27, 31, 34] # 15-17 and 31-34 are the unfolding's under- and overflow bins, 1 GeV inside the photon ID's 15-35 GeV
+  pT_bins_truth: [0, 13, 15, 17, 19, 21, 23, 25, 27, 31, 34, 1000]   # every truth E_T, buffers below 17 and above 31 GeV
+  centrality_bins: [0, 20, 50, 80]
+  xjgamma_bins: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.75, 0.9, 1.05, 1.2, 1.35, 1.5, 1.7, 1.9, 2.3]
+  xjgamma_bins_truth: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.75, 0.9, 1.05, 1.2, 1.35, 1.5, 1.7, 1.9, 2.3]
+  jet_cone_size: 3
+  b2bjet_pT_min: 8.0
+  b2bjet_dphi: 2.749
+  jet_eta: 0.8
+  # Non-physical background (NPB) veto (match RecoEffCalculator_TTreeReader.C)
+  npb_cut_on: 0
+  npb_weta_min: 0.4
+  # For ShowerShapeCheck: NPB bad-time uses cluster-MBD time (ns)
+  npb_delta_t_cut: -7.0
+  vertex_reweight_on: 1
+  vertex_reweight_file: "../reweightingDer/output/vtxz_reweighting.root"
+  centrality_reweight_on: 1
+  centrality_reweight_file: "../reweightingDer/output/centrality_reweighting.root"
+
+  # Run-by-run MBD t0 correction (data only)
+  mbd_t0_correction_on: 0
+  mbd_t0_correction_file: "/sphenix/user/shuhangli/ppg12/efficiencytool/MbdOut.corr"
+
+  n_nt_fail: 0     # reference: 2. Placeholder photon ID by the tree's BDT thresholds, see photonjet.threshold_source
+  weta_fail: 0
+  wphi_fail: 0
+  et1_fail: 0
+  e11_to_e33_fail: 0
+  e32_to_e35_fail: 0
+  bdt_fail: 0
+  weta_on: 1
+  wphi_on: 1
+  et1_on: 1
+  e11_to_e33_on: 1
+  e32_to_e35_on: 1
+  bdt_on: 1        # reference: 0
+  npb_score_cut: 0.5
+
+  tight:
+    reta77_min: 0.0
+    reta77_max: 1.0
+
+    rhad33_min: 0.00
+    rhad33_max: 1.0
+
+    w72_min: 0.0
+    w72_max: 1.0
+
+    re11_E_min: 0.0
+    re11_E_max: 1.0
+
+    CNN_min: 0.0
+    CNN_max: 1.0
+
+    #correlation
+    et1_min: 0.5
+    et1_max: 1.0
+    et1_min_b: 0.80
+    et1_min_s: 0.0
+
+    #correlation
+    e32_over_e35_max: 1.0
+    e32_over_e35_min: 0.9
+
+    #correlation
+    weta_cogx_max: 0.2
+    weta_cogx_min: 0.0
+    weta_cogx_max_b: 0.4
+    weta_cogx_max_s: 0.0
+
+
+    wphi_cogx_max: 2.0
+    wphi_cogx_min: 0.0
+    wphi_cogx_max_b: 0.6
+    wphi_cogx_max_s: 0.0
+
+    #correlation
+    prob_max: 1.0
+    prob_min: 0.0
+
+    #small correlation
+    e11_over_e33_max: 1.0
+    e11_over_e33_min: 0.2
+
+    #small correlation
+    et4_max: 1.0
+    et4_min: 0.0
+
+    et2_max: 1.0
+    et2_min: 0.0
+
+    et3_max: 1.0
+    et3_min: 0.0
+
+    #w32 small correlation
+    w32_max: 1.0
+    w32_min: 0.0
+
+    #bdt
+    bdt_max: 1.0
+    bdt_min: 0.0
+
+
+  non_tight:
+    reta77_min: 0.0
+    reta77_max: 1.0
+
+    rhad33_max: 1.0
+    rhad33_min: 0.00
+
+    w72_max: 1.0
+    w72_min: 0.0
+
+    re11_E_max: 1.0
+    re11_E_min: 0.0
+
+    CNN_max: 1.0
+    CNN_min: 0.0
+    #correlation
+    et1_max: 1.0
+    et1_min: 0.6
+    #correlation
+    e32_over_e35_max: 1.0
+    e32_over_e35_min: 0.8
+
+    #correlation
+    weta_cogx_max: 0.6
+    weta_cogx_min: 0.0
+    weta_cogx_max_b: 0.6
+    weta_cogx_max_s: 0.0
+
+    wphi_cogx_max: 0.8
+    wphi_cogx_min: 0.0
+    wphi_cogx_max_b: 1.8
+    wphi_cogx_max_s: 0.0
+
+    #correlation
+    prob_max: 1.0
+    prob_min: 0.0
+
+    #small correlation
+    e11_over_e33_max: 1.0
+    e11_over_e33_min: 0.0
+
+    #small correlation
+    et4_max: 1.0
+    et4_min: 0.0
+
+    #w32 small correlation
+    w32_max: 1.0
+    w32_min: 0.0
+
+    #bdt
+    bdt_max: 1.0
+    bdt_min: 0.0
+
+  common:
+    wr_cogx_bound: 2.0
+    cluster_weta_cogx_bound: 2.0
+
+    prob_max: 1.0
+    prob_min: 0.0
+
+    e11_over_e33_max: 0.98
+    e11_over_e33_min: 0.0
+
+    e32_over_e35_max: 1.0
+    e32_over_e35_min: 0.8
+
+    et1_max: 1.0
+    et1_min: 0.6
+
+
+
+
+
+
+    npb_cut_on: 1 # the note's NCB preselection, pho_npb_score > 0.5
+    npb_score_cut: 0.5
+  unfold:
+    resultit: 2
+    resultleak: 1
+    reweight: 0
+
+
+
+
+xsec:
+  sigma_mb_b: 6.324  # MBD N&S >= 2 trigger cross section (user, 2026-10-09)
+  sigma_inel_b: 6.825 # centrality is the percentile of sigma_inel: Glauber, sPHENIX_CentralityCalibration/glauber nominal (42 mb), small-b slope
+  trigger_efficiency: [0.9741, 0.9691, 0.9664]  # photon-trigger (bit 23) efficiency of tight isolated candidates at 16-32 GeV per class, in situ against the scaled MBD bit 12, exposure-weighted over the runs of this set (TriggerEfficiency.C on pj_auau_v4pre_nocw_floor200, analyze.py: fired/all 8798/9024, 3822/3934, 482/499)
+  report_range: [17, 31]   # reported reco bins: 15-17 and 31-34 are the unfolding's under- and overflow bins
+  event_efficiency_from_mc: 0 # vertex and minimum-bias classifier taken as fully efficient (user, 2026-10-09)
+  # The data's share of the events inside |z| < 10 cm per class, of those inside 60 cm before the vertex cut (h_vertexz_centrality
+  # of pj_auau_xsec_z10_presel_mask_mb_photon12_mbdcalo, bit-23 events inside the MBD-calorimeter band, of all runs). Without the
+  # band (pj_auau_xsec_z10_presel_mask_mb_photon12) 0.5287 / 0.5323 / 0.5232. The minimum-bias (bit 14) events kept in the trees
+  # give 0.556 / 0.557 / 0.514, but the trees are skimmed, so neither sample is unbiased minimum bias.
+  vertex_fraction: [0.5481, 0.5389, 0.5141]  # the data's share of the events at |z| < 10 cm among those at |z| < 60 cm per class, on spectrum_data_pj_auau_v4pre_nocw_floor200.root (vertex_fraction.py)
+  minbias_efficiency: 0.90  # share of the collisions inside the three MBD time groups that the v4 minimum-bias classifier keeps (+- 0.01): 9.6 % of the photon-trigger rows lie outside its windows, 8.9 / 10.6 / 10.9 % by calorimeter class (mbd_time_report.py on every 150th part)
+  # <T_AA> in centrality_bins: PHENIX Run 7 Au+Au <N_coll> (PRC 87, 034911, arXiv:1208.2254, Table I, BBC centrality)
+  # averaged over its 10 % classes, / 42 mb; uncertainty 9.9 / 10.3 / 16.6 %. The sPHENIX Glauber ordered by impact
+  # parameter gives 18.641 / 5.682 / 0.830.
+  taa_per_mb: [18.687, 5.763, 0.8437]
+  taa_source: "PHENIX Run 7 <N_coll> (PRC 87, 034911) / 42 mb"
+  pp_reference: /sphenix/user/shuhangli/ppg12/efficiencytool/results/photonjet/xsec_pj_pp_ppg12_v4_floor150_t80q_rbkg_rbkg_correction_ppg12chain_in_oddbins.root  # the p+p nominal pj_pp_ppg12_v4_floor150_t80q_rbkg without its R_bkg correction (its rbkg_correction variation, PPG12 chain, unfolded)
+  purity_fit: pade_bounded  # PPG12's purity fit form over the reco range per class, bounded inside [0, 1], S = A P_fit
+  spectra_var_type: pj_auau_v4pre_floor200  # only PhotonXsec.C reads the keys that differ, so this variation takes those spectra

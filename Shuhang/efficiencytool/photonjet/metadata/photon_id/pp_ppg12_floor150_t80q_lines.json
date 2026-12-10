@@ -1,0 +1,17 @@
+{
+ "note": "Curves of config_pj_pp_ppg12_v4_floor150_t80q_rbkg (user 2026-11-19: 'let's use 80% and fit from 10 as nominal now'): nominal tight curve 0.938269 + 0.0030924 E_T - 0.00023107 E_T^2 = parabola through the scores at 80 % photon efficiency of the 11 reco bins (signal simulation, tight shower-shape windows, PPG12 model on 150 MeV shapes, claude_tmp/ppg12_syst/v4/t80/eff_lines.py), efficiency 0.79-0.81 in every bin, non-tight band 0.1 wide 0.02 below it. Tight-ID systematic: the same construction at 75 % (claude_tmp/ppg12_syst/v4/t80q_nominal/eff75.py, efficiency 0.73-0.77), the non-tight band left at its nominal place, as for the line before it (pp_ppg12_floor150_t8580_lines.json, user 2026-11-12: 'let's use 80->75 % as the tight systematic variation', 'we should keep the non-tight band when moving the tight otherwise we double count'). The 85 % parabola (0.930073 + 0.0036871 E_T - 0.00029250 E_T^2) crosses the non-tight upper edge from 20 GeV and is not a variation with the band fixed.",
+ "syst_type": "photon_id_tight",
+ "mode": "max",
+ "variants": [
+  {
+   "name": "tight_eff80_75_ntfix",
+   "role": "max",
+   "label": "80 -> 75 % photon-efficiency curve, non-tight band fixed",
+   "tight": [
+    0.944263,
+    0.0027214,
+    -0.00019644
+   ]
+  }
+ ]
+}

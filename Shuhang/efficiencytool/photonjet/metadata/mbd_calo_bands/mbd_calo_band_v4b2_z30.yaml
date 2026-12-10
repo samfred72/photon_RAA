@@ -1,0 +1,24 @@
+# MBD-calorimeter core band (MbdCaloCoreCut.h derive(): Q/1000 cubics, mean +- 3.5 core sigma) fitted by
+# DeriveMbdCaloBand.C on the h_mbdcalo_qe of MbdCaloBand.C: /sphenix/user/shuhangli/ppg12/efficiencytool/results/photonjet/mbdcalo_data_pj_auau_v4b2_z30_band.root, /sphenix/user/shuhangli/ppg12/efficiencytool/results/photonjet/mbdcalo_sim_signal_pj_auau_v4b2_z30_band.root, /sphenix/user/shuhangli/ppg12/efficiencytool/results/photonjet/mbdcalo_sim_inclusive_pj_auau_v4b2_z30_band.root
+vertex_cut: 30  # the |z| window of the inputs [cm]
+data:
+  events: 264776155
+  mean: [40.388693938140143, 455.37657287961008, 526.68519891881181, -154.46135400615117]
+  sigma: [19.624595287324983, 51.106135089847513, 69.058558181729154, -36.21393485074406]
+  fit_low: 30
+  fit_high: 2170
+  domain_high: 2380
+phosim:
+  events: 8263322
+  mean: [36.087487259146982, 589.09079786094583, 301.90303909698383, -71.640430946236236]
+  sigma: [16.731972991079115, 102.4381586271852, -18.439336887667551, -2.2845144755187139]
+  fit_low: 30
+  fit_high: 2070
+  domain_high: 2140
+jetsim:
+  events: 6735175
+  mean: [31.260149379438356, 590.55399398647239, 300.37367417921905, -71.256534573396237]
+  sigma: [14.573153874210075, 115.41944101774592, -36.105945835613809, 3.9665766137202025]
+  fit_low: 30
+  fit_high: 2070
+  domain_high: 2140
