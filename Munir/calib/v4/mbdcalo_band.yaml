@@ -1,0 +1,13 @@
+# MBD-calorimeter core band re-derived on collaborator_v3 with mbdcalo::derive() (MbdCaloCoreCut.h)
+data:
+  mean: [38.54913323, 479.2349791, 497.6905274, -141.8738267]
+  sigma: [19.13254529, 58.41343736, 55.0256324, -31.41808146]
+  fit_low: 50.0
+  fit_high: 2130.0
+  domain_high: 2240.0
+phosim:
+  mean: [35.86402713, 593.7909384, 300.1801055, -69.59859563]
+  sigma: [16.6182965, 104.539599, -22.79984269, -1.221622401]
+  fit_low: 50.0
+  fit_high: 2050.0
+  domain_high: 2140.0

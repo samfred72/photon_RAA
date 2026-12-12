@@ -1,0 +1,19 @@
+# centrality weights of the signal simulation, cw_derive.C (method of the PPG12 derive_cw.C)
+# data: output/cw_v4all/data.root
+# simulation: output/cw_v4all/sim.root
+0 5 3.50953
+5 10 2.77198
+10 15 2.23821
+15 20 1.66618
+20 25 1.39724
+25 30 1.06352
+30 35 0.821318
+35 40 0.611586
+40 45 0.486811
+45 50 0.367904
+50 55 0.230788
+55 60 0.178278
+60 65 0.101541
+65 70 0.0688327
+70 75 0.0398638
+75 80 0.0285574
